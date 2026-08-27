@@ -1,0 +1,17 @@
+G:\aiub\Job\RX_Mart\rxmartbd\RxMartBd.Data\bin\Debug\net10.0\RxMartBd.Data.deps.json
+G:\aiub\Job\RX_Mart\rxmartbd\RxMartBd.Data\bin\Debug\net10.0\RxMartBd.Data.runtimeconfig.json
+G:\aiub\Job\RX_Mart\rxmartbd\RxMartBd.Data\bin\Debug\net10.0\RxMartBd.Data.dll
+G:\aiub\Job\RX_Mart\rxmartbd\RxMartBd.Data\bin\Debug\net10.0\RxMartBd.Data.pdb
+G:\aiub\Job\RX_Mart\rxmartbd\RxMartBd.Data\bin\Debug\net10.0\RxMartBd.Core.dll
+G:\aiub\Job\RX_Mart\rxmartbd\RxMartBd.Data\bin\Debug\net10.0\RxMartBd.Core.pdb
+G:\aiub\Job\RX_Mart\rxmartbd\RxMartBd.Data\obj\Debug\net10.0\RxMartBd.Data.csproj.AssemblyReference.cache
+G:\aiub\Job\RX_Mart\rxmartbd\RxMartBd.Data\obj\Debug\net10.0\RxMartBd.Data.GeneratedMSBuildEditorConfig.editorconfig
+G:\aiub\Job\RX_Mart\rxmartbd\RxMartBd.Data\obj\Debug\net10.0\RxMartBd.Data.AssemblyInfoInputs.cache
+G:\aiub\Job\RX_Mart\rxmartbd\RxMartBd.Data\obj\Debug\net10.0\RxMartBd.Data.AssemblyInfo.cs
+G:\aiub\Job\RX_Mart\rxmartbd\RxMartBd.Data\obj\Debug\net10.0\RxMartBd.Data.csproj.CoreCompileInputs.cache
+G:\aiub\Job\RX_Mart\rxmartbd\RxMartBd.Data\obj\Debug\net10.0\RxMartBd.22F6CEEF.Up2Date
+G:\aiub\Job\RX_Mart\rxmartbd\RxMartBd.Data\obj\Debug\net10.0\RxMartBd.Data.dll
+G:\aiub\Job\RX_Mart\rxmartbd\RxMartBd.Data\obj\Debug\net10.0\refint\RxMartBd.Data.dll
+G:\aiub\Job\RX_Mart\rxmartbd\RxMartBd.Data\obj\Debug\net10.0\RxMartBd.Data.pdb
+G:\aiub\Job\RX_Mart\rxmartbd\RxMartBd.Data\obj\Debug\net10.0\RxMartBd.Data.genruntimeconfig.cache
+G:\aiub\Job\RX_Mart\rxmartbd\RxMartBd.Data\obj\Debug\net10.0\ref\RxMartBd.Data.dll

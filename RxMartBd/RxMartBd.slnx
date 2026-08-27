@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="RxMartBd.Api/RxMartBd.Api.csproj" />
+  <Project Path="RxMartBd.Core/RxMartBd.Core.csproj" />
+  <Project Path="RxMartBd.Data/RxMartBd.Data.csproj" />
+  <Project Path="RxMartBd.Services/RxMartBd.Services.csproj" />
+</Solution>
