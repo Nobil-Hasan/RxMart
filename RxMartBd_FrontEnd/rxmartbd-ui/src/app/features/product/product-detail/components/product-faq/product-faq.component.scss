@@ -1,0 +1,225 @@
+.faq-section-container {
+  background-color: #fff;
+  border: 1px solid #e3e4e5;
+  border-radius: 8px;
+  padding: 40px;
+  margin-top: 32px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+}
+
+.faq-header {
+  margin-bottom: 32px;
+  border-bottom: 1px solid #e3e4e5;
+  padding-bottom: 16px;
+
+  .section-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: #212121;
+    margin: 0 0 8px 0;
+  }
+
+  .section-subtitle {
+    color: #666;
+    font-size: 15px;
+    margin: 0;
+  }
+}
+
+.faq-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 48px;
+
+  @media (max-width: 992px) {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+}
+
+/* --- LEFT COLUMN: ACCORDION LIST --- */
+.faq-list {
+  .empty-state {
+    color: #666;
+    font-style: italic;
+    background: #f8f9fa;
+    padding: 24px;
+    border-radius: 6px;
+    text-align: center;
+  }
+
+  .accordion-item {
+    border-bottom: 1px solid #f0f0f0;
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    .accordion-header {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      background: none;
+      border: none;
+      padding: 20px 0;
+      cursor: pointer;
+      text-align: left;
+      transition: color 0.2s ease;
+
+      &:hover .question-text {
+        color: #0071dc; // Blue brand color
+      }
+
+      .question-text {
+        font-size: 16px;
+        font-weight: 600;
+        color: #212121;
+        display: flex;
+        gap: 12px;
+        line-height: 1.4;
+      }
+
+      .toggle-icon {
+        font-size: 24px;
+        color: #888;
+        font-weight: 300;
+        margin-left: 16px;
+      }
+    }
+
+    .accordion-body {
+      padding: 0 0 24px 36px;
+      animation: fadeIn 0.3s ease;
+
+      .meta {
+        font-size: 13px;
+        color: #888;
+        margin: 0 0 12px 0;
+      }
+
+      .answer-box {
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+        background-color: #f8f9fa;
+        padding: 16px;
+        border-radius: 6px;
+        border-left: 3px solid #0071dc;
+
+        .answer-text {
+          font-size: 15px;
+          color: #333;
+          line-height: 1.6;
+          margin: 0;
+        }
+
+        .pending-text {
+          font-size: 15px;
+          color: #666;
+          margin: 0;
+        }
+      }
+    }
+  }
+}
+
+/* --- RIGHT COLUMN: ASK FORM --- */
+.faq-form-container {
+  height: fit-content;
+
+  .faq-form {
+    background-color: #f8f9fa;
+    padding: 32px;
+    border-radius: 8px;
+    border: 1px solid #e3e4e5;
+
+    .form-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #212121;
+      margin: 0 0 20px 0;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+
+      textarea {
+        width: 100%;
+        padding: 16px;
+        border: 1px solid #c4c4c4;
+        border-radius: 4px;
+        font-family: inherit;
+        font-size: 14px;
+        resize: vertical;
+        outline: none;
+        transition: border-color 0.2s;
+        box-sizing: border-box;
+
+        &:focus {
+          border-color: #0071dc;
+        }
+
+        &:disabled {
+          background-color: #eaeaea;
+          cursor: not-allowed;
+        }
+      }
+
+      .error-msg {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        color: #d32f2f;
+        font-size: 13px;
+        margin-top: 8px;
+
+        .error-icon {
+          width: 16px;
+          height: 16px;
+        }
+      }
+    }
+
+    .btn-submit {
+      width: 100%;
+      background-color: #0071dc; // RxMart Primary Blue
+      color: #fff;
+      border: none;
+      height: 46px;
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: 23px; // Pill shape to match modern ecommerce
+      cursor: pointer;
+      transition: background-color 0.2s;
+
+      &:hover:not(:disabled) {
+        background-color: #005bb5;
+      }
+
+      &:disabled {
+        background-color: #99c7f1;
+        cursor: not-allowed;
+      }
+    }
+  }
+}
+
+/* --- UTILS --- */
+.badge {
+  font-weight: 800;
+  font-size: 16px;
+}
+
+.badge-q {
+  color: #0071dc;
+}
+
+.badge-a {
+  color: #212121;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-5px); }
+  to { opacity: 1; transform: translateY(0); }
+}

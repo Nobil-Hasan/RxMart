@@ -1,0 +1,54 @@
+<section class="featured-row">
+  <div class="row-header">
+    <h2>Top in Tech</h2>
+    <a routerLink="/category/{{ categoryName }}" class="view-more">View All</a>
+  </div>
+
+  <div class="bento-grid" *ngIf="products.length > 0">
+    
+    <div class="bento-card" *ngFor="let product of products; let isFirst = first" [class.hero-card]="isFirst">
+      
+      <!-- ADDED: Made the image clickable to route to PDP -->
+      <a [routerLink]="['/product', product.id]" class="image-wrapper" style="display: block; cursor: pointer;">
+        <img [src]="product.thumbnailPath" [alt]="product.name">
+      </a>
+
+      <div class="content-wrapper">
+        <!-- ADDED: Made the title clickable to route to PDP -->
+        <h3>
+          <a [routerLink]="['/product', product.id]" style="text-decoration: none; color: inherit;">
+            {{ product.name }}
+          </a>
+        </h3>
+
+        <!-- FIXED: Real dynamic pricing block instead of fake 1.1 multiplier -->
+        <div class="price-section" style="display: flex; align-items: baseline; gap: 8px;">
+          <ng-container *ngIf="product.specialPrice; else standardPrice">
+            <span class="current-price" style="color: #0066cc;">৳{{ product.specialPrice | number:'1.0-0' }}</span>
+            <span class="old-price" style="text-decoration: line-through; color: #94a3b8; font-size: 0.9em;">
+              ৳{{ product.basePrice | number:'1.0-0' }}
+            </span>
+          </ng-container>
+          <ng-template #standardPrice>
+            <span class="current-price">৳{{ product.basePrice | number:'1.0-0' }}</span>
+          </ng-template>
+        </div>
+        
+        <!-- FIXED: Added the number pipe to round the percentage and fixed the margin spacing! -->
+        <div class="save-badge" *ngIf="product.specialPrice" style="background: #ef4444; color: white; padding: 4px 8px; border-radius: 4px; font-weight: bold; margin-bottom: 24px; display: inline-block;">
+          Save {{ product.discountPercentage | number:'1.0-0' }}%
+        </div>
+
+        <div class="action-buttons">
+          <button class="btn-outline" (click)="addToCart(product.id, $event)">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="cart-icon"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+            Add to Cart
+          </button>
+          
+          <button class="btn-solid" [routerLink]="['/product', product.id]">Buy now</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>

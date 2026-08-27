@@ -1,0 +1,61 @@
+<div class="cart-overlay" 
+     *ngIf="cartService.isCartOpen()" 
+     (click)="closeDrawer()">
+</div>
+
+<div class="cart-drawer" [class.open]="cartService.isCartOpen()">
+  
+  <div class="drawer-header">
+    <h2>Your Cart ({{ cartService.totalCartItems() }})</h2>
+    <button class="close-btn" (click)="closeDrawer()">✕</button>
+  </div>
+
+  <div class="drawer-body">
+    <div class="empty-cart" *ngIf="cartService.totalCartItems() === 0">
+      <p>Your cart is empty.</p>
+      <button class="btn-primary" (click)="closeDrawer()">Continue Shopping</button>
+    </div>
+
+    <div class="cart-items" *ngIf="cartService.totalCartItems() > 0">
+      <div class="cart-item" *ngFor="let item of cartService.cart()?.cartItems">
+        
+        <!-- The Product Photo -->
+        <img class="item-photo" [src]="item.productThumbnail || 'assets/placeholder.jpg'" [alt]="item.productName">
+        
+        <!-- WRAPPER: Keeps our existing layout perfect -->
+        <div class="item-content-wrapper">
+          <div class="item-info">
+            <h4>{{ item.productName }}</h4>
+            
+            <div class="qty-wrapper">
+              <div class="qty-controls">
+                <button class="qty-btn" (click)="decreaseQuantity(item)">−</button>
+                <span class="qty-value">{{ item.quantity }}</span>
+                <button class="qty-btn" (click)="increaseQuantity(item)">+</button>
+              </div>
+              <!-- FIXED: Calculates unit price dynamically from subTotal to guarantee flash deal price is shown! -->
+              <span class="unit-price">x ৳{{ (item.subTotal / item.quantity) | number:'1.0-0' }}</span>
+            </div>
+          </div>
+          
+          <div class="item-actions">
+            <!-- FIXED: Added number formatting -->
+            <p class="subtotal">৳{{ item.subTotal | number:'1.0-0' }}</p>
+            <button class="remove-btn" (click)="removeItem(item.id)">Remove</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="drawer-footer" *ngIf="cartService.totalCartItems() > 0">
+    <div class="total-row">
+      <span>Subtotal</span>
+      <!-- FIXED: Added number formatting to the grand total -->
+      <span>৳{{ cartService.cartTotal() | number:'1.0-0' }}</span>
+    </div>
+    <!-- NEW: Added routerLink and closeDrawer() click event -->
+    <button class="btn-checkout" routerLink="/checkout" (click)="closeDrawer()">Proceed to Checkout</button>
+  </div>
+</div>

@@ -1,0 +1,73 @@
+<div class="pdp-container" *ngIf="!isLoading(); else loadingTemplate">
+  
+  <div class="pdp-grid" *ngIf="product() as p">
+    
+    <!-- 1. LEFT COLUMN: Gallery Component -->
+    <app-product-gallery 
+      class="pdp-image-section"
+      [images]="p.galleryImages || []"
+      [thumbnailPath]="p.thumbnailPath">
+    </app-product-gallery>
+
+    <!-- 2. MIDDLE COLUMN: Info Component -->
+    <app-product-info 
+      class="pdp-info-section"
+      [product]="p">
+    </app-product-info>
+
+    <!-- 3. RIGHT COLUMN: Action Card Component -->
+    <div class="pdp-action-section">
+      <app-product-action-card 
+        [product]="p"
+        (onAddToCart)="addToCart($event)">
+      </app-product-action-card>
+    </div>
+
+    <!-- 4. BOTTOM ROW: Specifications Component -->
+    <div class="pdp-specs-section">
+      <app-product-specifications
+        [specifications]="p.specifications">
+      </app-product-specifications>
+    </div>
+
+    <!-- 5. BOTTOM ROW: Reviews Component -->
+    <div class="pdp-reviews-section">
+      <app-product-reviews
+        [averageRating]="p.averageRating"
+        [totalReviews]="p.reviewCount"
+        [recommendedPercentage]="p.recommendedPercentage"
+        [ratingCounts]="p.ratingCounts"
+        [reviewsList]="reviewsList()" 
+        (onReviewSubmit)="handleReviewSubmission($event)">
+      </app-product-reviews>
+    </div>
+
+    <!-- 6. BOTTOM ROW: FAQ Component -->
+    <div class="pdp-faq-section">
+      <app-product-faq [productId]="p.id"></app-product-faq>
+    </div>
+
+    <!-- 7. BOTTOM ROW: Similar Products Component (NEW) -->
+    <div class="pdp-similar-section">
+      <app-similar-products 
+        [productId]="p.id" 
+        [categoryId]="p.categoryId">
+      </app-similar-products>
+    </div>
+
+  </div>
+</div>
+
+<ng-template #loadingTemplate>
+  <div class="loading-state">
+    <div class="spinner"></div>
+    <p>Loading product details...</p>
+  </div>
+</ng-template>
+
+<!-- Floating Toast Notification -->
+<div class="toast-notification" 
+     [class.show]="toastMessage()" 
+     [class.error]="toastType() === 'error'">
+  {{ toastMessage() }}
+</div>

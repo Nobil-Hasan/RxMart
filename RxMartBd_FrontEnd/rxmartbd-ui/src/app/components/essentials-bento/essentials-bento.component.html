@@ -1,0 +1,41 @@
+<section class="essentials-container">
+  
+  <div class="section-header">
+    <h2 class="title">Daily Essentials</h2>
+  </div>
+
+  <div class="essentials-grid" *ngIf="groceryPromo && subscribePromo && pharmacyPromo">
+    
+    <div class="card-grocery" 
+         [style.background-color]="groceryPromo.bgColor" 
+         [style.background-image]="'url(' + groceryPromo.imageUrl + ')'">
+      <div class="overlay"></div>
+      <div class="card-content">
+        <span class="tagline">{{ groceryPromo.tagline }}</span>
+        <h3 class="title">{{ groceryPromo.title }}</h3>
+        <p class="subtitle">{{ groceryPromo.subtitle }}</p>
+        <a [routerLink]="groceryPromo.link" class="cta-btn">{{ groceryPromo.ctaText }}</a>
+      </div>
+    </div>
+
+    <div class="card-pharmacy" [style.background-color]="pharmacyPromo.bgColor">
+      <div class="card-content">
+        <span class="tagline">{{ pharmacyPromo.tagline }}</span>
+        <h3 class="title">{{ pharmacyPromo.title }}</h3>
+        <a [routerLink]="pharmacyPromo.link" class="cta-btn">{{ pharmacyPromo.ctaText }}</a>
+      </div>
+      <img [src]="pharmacyPromo.imageUrl" alt="Pharmacy" class="floating-img">
+    </div>
+
+    <div class="card-subscribe" [style.background-color]="subscribePromo.bgColor">
+      <div class="card-content">
+        <span class="tagline">{{ subscribePromo.tagline }}</span>
+        <h3 class="title">{{ subscribePromo.title }}</h3>
+        <p class="subtitle">{{ subscribePromo.subtitle }}</p>
+        <a [routerLink]="subscribePromo.link" class="cta-btn">{{ subscribePromo.ctaText }}</a>
+      </div>
+      <img [src]="subscribePromo.imageUrl" alt="Subscribe & Save" class="floating-img">
+    </div>
+
+  </div>
+</section>

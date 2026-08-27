@@ -1,0 +1,97 @@
+<div class="action-card">
+  
+  <!-- 1. Price & Trust Signals (Moved to TOP) -->
+  <!-- FIXED: Dynamic Price Display -->
+  <div class="card-price" style="display: flex; align-items: baseline; gap: 8px;">
+    <ng-container *ngIf="product.specialPrice; else standardPriceAction">
+      <span style="color: #0066cc;">৳{{ product.specialPrice | number:'1.0-0' }}</span>
+      <span style="text-decoration: line-through; color: #94a3b8; font-size: 1.1rem; font-weight: 500;">
+        ৳{{ product.basePrice | number:'1.0-0' }}
+      </span>
+    </ng-container>
+    
+    <ng-template #standardPriceAction>
+      <span>৳{{ product.basePrice | number:'1.0-0' }}</span>
+    </ng-template>
+  </div>
+
+  <div class="price-info">Price when purchased online ⓘ</div>
+  
+  <div class="trust-signals">
+    <span *ngIf="product.isFreeShipping" class="signal">📦 Free shipping</span>
+    <span class="signal">🔄 Free 30-day returns</span>
+  </div>
+
+  <!-- 2. Quantity & Add to Cart (Moved UP) -->
+  <div class="stock-status" [class.in-stock]="product.stockQuantity > 0">
+    {{ product.stockQuantity > 0 ? 'In Stock' : 'Out of Stock' }}
+  </div>
+
+  <div class="cart-actions" *ngIf="product.stockQuantity > 0">
+    <div class="quantity-selector">
+      <button (click)="decreaseQty()">−</button>
+      <span class="qty-val">{{ quantity() }}</span>
+      <button (click)="increaseQty()">+</button>
+    </div>
+
+    <button class="btn-add-to-cart" (click)="submitCart()">
+      Add to cart
+    </button>
+  </div>
+  
+  <button class="btn-add-to-cart out-of-stock-btn" *ngIf="product.stockQuantity === 0" disabled>
+    Currently Unavailable
+  </button>
+
+  <hr class="card-divider">
+
+  <!-- 3. Fulfillment Section (Moved DOWN) -->
+  <div class="fulfillment-section">
+    <h4>How you'll get this item:</h4>
+    
+    <div class="fulfillment-grid">
+      <!-- Shipping Box -->
+      <div class="fulfill-box" [class.available]="product.isFreeShipping">
+        <span class="icon">🚚</span>
+        <span class="box-title">Shipping</span>
+        <span class="box-desc" *ngIf="product.isFreeShipping; else unavail">Arrives in 3-5 days</span>
+      </div>
+
+      <!-- Pickup Box -->
+      <div class="fulfill-box" [class.available]="product.isPickupAvailable">
+        <span class="icon">🏪</span>
+        <span class="box-title">Pickup</span>
+        <span class="box-desc" *ngIf="product.isPickupAvailable; else unavail">Available today</span>
+      </div>
+
+      <!-- Delivery Box -->
+      <div class="fulfill-box">
+        <span class="icon">🛍️</span>
+        <span class="box-title">Delivery</span>
+        <span class="box-desc unavail">Not available</span>
+      </div>
+    </div>
+    
+    <ng-template #unavail>
+      <span class="box-desc unavail">Not available</span>
+    </ng-template>
+  </div>
+
+  <hr class="card-divider">
+
+  <!-- 4. NEW: Protection Plan Mockup -->
+  <div class="protection-plan">
+    <div class="plan-header">
+      <span class="icon">🛡️</span>
+      <div class="plan-title">
+        <strong>RxMart Protection Plan</strong>
+        <a href="#">What's covered</a>
+      </div>
+    </div>
+    <div class="plan-options">
+      <label><input type="checkbox"> 2-Year Plan - ৳1500</label>
+      <label><input type="checkbox"> 3-Year Plan - ৳2500</label>
+    </div>
+  </div>
+
+</div>

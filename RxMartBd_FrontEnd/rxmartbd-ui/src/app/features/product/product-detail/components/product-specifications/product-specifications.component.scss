@@ -1,0 +1,78 @@
+/* 1. The main wrapper fills the parent width perfectly */
+.specs-container {
+  width: 100%;
+  margin-top: 48px; /* Pushes it down from the main grid */
+  /* REMOVED max-width, side padding, and auto margins so it flushes perfectly! */
+}
+
+/* 2. The Card UI (Matches the image) */
+.specs-card {
+  background-color: #fff;
+  border: 1px solid #e3e4e5; 
+  border-radius: 8px; 
+  padding: 40px; 
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03); 
+
+  .specs-title {
+    position: relative; 
+    font-size: 22px;
+    font-weight: 700;
+    color: #212121;
+    margin-bottom: 40px;
+    padding-bottom: 12px; 
+    text-transform: capitalize; 
+    text-align: left; 
+    
+    /* 3. The RxMart Blue Accent Underline */
+    &::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 64px; 
+      height: 4px; 
+      background-color: #0071dc; 
+      border-radius: 2px;
+    }
+  }
+
+  /* 4. The Grid Layout */
+  .specs-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px 80px; 
+
+    .spec-row {
+      display: flex;
+      align-items: baseline; 
+      padding: 16px 0;
+      border-bottom: 1px solid #f2f2f2; 
+
+      .spec-name {
+        flex: 0 0 35%; 
+        font-size: 14px;
+        font-weight: 600; 
+        color: #555;
+        text-transform: capitalize; 
+        padding-right: 16px;
+      }
+
+      .spec-value {
+        flex: 1; 
+        font-size: 15px;
+        color: #222;
+        line-height: 1.6;
+      }
+    }
+  }
+
+  /* Responsive styling for the card */
+  @media (max-width: 992px) {
+    padding: 24px; 
+    
+    .specs-grid {
+      grid-template-columns: 1fr;
+      gap: 0; 
+    }
+  }
+}

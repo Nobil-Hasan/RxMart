@@ -1,0 +1,56 @@
+<div class="checkout-card">
+  <div class="card-header">
+    <h2>1. Shipping Details</h2>
+  </div>
+  
+  <div class="card-body">
+    <form [formGroup]="shippingForm">
+      
+      <div class="form-row">
+        <div class="form-group half-width">
+          <label for="fullName">Full Name</label>
+          <input type="text" id="fullName" formControlName="fullName" placeholder="e.g. Bishal Paul" 
+                 [class.is-invalid]="f['fullName'].invalid && f['fullName'].touched">
+          <div class="error-msg" *ngIf="f['fullName'].invalid && f['fullName'].touched">
+            Name is required.
+          </div>
+        </div>
+
+        <div class="form-group half-width">
+          <label for="phoneNumber">Phone Number</label>
+          <input type="tel" id="phoneNumber" formControlName="phoneNumber" placeholder="01XXXXXXXXX"
+                 [class.is-invalid]="f['phoneNumber'].invalid && f['phoneNumber'].touched">
+          <div class="error-msg" *ngIf="f['phoneNumber'].invalid && f['phoneNumber'].touched">
+            Valid 11-digit phone number is required.
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="addressLine1">Address Line 1</label>
+        <input type="text" id="addressLine1" formControlName="addressLine1" placeholder="House/Apartment, Street name"
+               [class.is-invalid]="f['addressLine1'].invalid && f['addressLine1'].touched">
+      </div>
+
+      <div class="form-group">
+        <label for="addressLine2">Address Line 2 (Optional)</label>
+        <input type="text" id="addressLine2" formControlName="addressLine2" placeholder="Suite, unit, building, floor, etc.">
+      </div>
+
+      <div class="form-row">
+        <div class="form-group half-width">
+          <label for="city">City</label>
+          <input type="text" id="city" formControlName="city" placeholder="e.g. Dhaka"
+                 [class.is-invalid]="f['city'].invalid && f['city'].touched">
+        </div>
+
+        <div class="form-group half-width">
+          <label for="zone">Zone/Area</label>
+          <input type="text" id="zone" formControlName="zone" placeholder="e.g. Dhanmondi"
+                 [class.is-invalid]="f['zone'].invalid && f['zone'].touched">
+        </div>
+      </div>
+
+    </form>
+  </div>
+</div>

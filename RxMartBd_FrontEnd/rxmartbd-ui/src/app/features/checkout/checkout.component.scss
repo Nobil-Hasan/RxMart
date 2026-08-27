@@ -1,0 +1,66 @@
+.checkout-wrapper {
+  background-color: #f4f7f9;
+  min-height: 100vh;
+  padding: 40px 20px;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.checkout-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.checkout-header {
+  margin-bottom: 30px;
+  
+  h1 {
+    font-size: 2rem;
+    font-weight: 800;
+    color: #0f172a;
+    margin: 0 0 8px 0;
+  }
+
+  p {
+    color: #64748b;
+    font-size: 1rem;
+    margin: 0;
+  }
+}
+
+.checkout-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 30px;
+  
+  /* Desktop layout: Left side takes up ~65%, Right side takes ~35% */
+  @media (min-width: 992px) {
+    grid-template-columns: 1.8fr 1fr;
+  }
+}
+
+.checkout-forms {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.checkout-sidebar {
+  position: sticky;
+  top: 20px; /* Keeps the summary in view as they scroll the forms */
+  align-self: start;
+}
+
+/* Temporary styles just so you can see the layout blocks */
+.placeholder-box {
+  background: #ffffff;
+  border: 2px dashed #cbd5e1;
+  border-radius: 12px;
+  padding: 40px;
+  text-align: center;
+  color: #94a3b8;
+  font-weight: 600;
+}
+
+.summary-box {
+  min-height: 400px;
+}

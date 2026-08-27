@@ -1,0 +1,187 @@
+.filter-sidebar {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02);
+
+  /* --- ACCORDION SECTIONS (DESKTOP) --- */
+  .filter-section {
+    border-bottom: 1px solid #e2e8f0;
+    padding: 24px;
+
+    .accordion-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid transparent;
+      transition: border-color 0.2s;
+
+      h3 {
+        margin: 0;
+        font-size: 0.9rem;
+        font-weight: 800;
+        color: #0f172a;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+      }
+
+      .icon {
+        font-size: 1.2rem;
+        color: #475569;
+        font-weight: 400;
+      }
+      
+      &:hover h3 {
+        color: #0071dc;
+      }
+    }
+
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+
+  .accordion-body {
+    /* --- PRICE SLIDER STYLES --- */
+    .price-labels {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      font-size: 0.95rem;
+      color: #334155;
+      font-weight: 600;
+    }
+
+    .slider-wrapper {
+      padding: 0 4px;
+      
+      .rx-slider {
+        width: 100%;
+        accent-color: #0071dc; /* RxMart Blue */
+        height: 6px;
+        background: #e2e8f0;
+        border-radius: 4px;
+        outline: none;
+        cursor: pointer;
+      }
+    }
+
+    /* --- CHECKBOX ROW & PILL STYLES --- */
+    .custom-checkbox-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      cursor: pointer;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+
+      .checkbox-wrapper {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+
+        input[type="checkbox"] {
+          width: 18px;
+          height: 18px;
+          accent-color: #0071dc; 
+          cursor: pointer;
+        }
+
+        .label-text {
+          font-size: 0.95rem;
+          color: #475569;
+          transition: color 0.2s;
+        }
+      }
+
+      &:hover .checkbox-wrapper .label-text {
+        color: #0f172a;
+      }
+
+      .count-pill {
+        background-color: #eff6ff; 
+        color: #0071dc; 
+        font-size: 0.75rem;
+        font-weight: 700;
+        padding: 2px 8px;
+        border-radius: 99px;
+        min-width: 24px;
+        text-align: center;
+      }
+    }
+  }
+}
+
+/* --- MOBILE OVERRIDES (MATCHING YOUR PHOTO EXACTLY) --- */
+@media (max-width: 768px) {
+  .filter-sidebar {
+    /* 1. Strip the unified desktop box styling */
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    border-radius: 0;
+    overflow: visible;
+
+    .filter-section {
+      /* 2. Transform each section into an isolated floating card */
+      background: #ffffff;
+      border-radius: 8px;
+      margin-bottom: 16px;
+      padding: 20px;
+      border: 1px solid #f1f5f9;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+
+      .accordion-header {
+        margin-bottom: 16px;
+        padding-bottom: 0;
+        border-bottom: none;
+        
+        h3 {
+          font-size: 1rem;
+          position: relative;
+          padding-bottom: 8px;
+          
+          /* 3. Add the RxMart Blue short underline from the photo */
+          &::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background-color: #0071dc;
+          }
+        }
+      }
+
+      .accordion-body {
+        padding-top: 12px;
+        
+        /* 4. Increase touch targets for mobile thumbs */
+        .custom-checkbox-row {
+          padding: 6px 0; 
+          
+          .checkbox-wrapper input[type="checkbox"] {
+            width: 22px; 
+            height: 22px;
+          }
+          
+          .label-text {
+            font-size: 1.05rem;
+          }
+        }
+      }
+    }
+  }
+}

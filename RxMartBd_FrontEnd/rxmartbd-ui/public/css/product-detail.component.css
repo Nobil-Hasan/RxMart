@@ -1,0 +1,141 @@
+/* --- BASE VARIABLES --- */
+.pdp-container {
+  max-width: 100%;
+  width: 100%;
+  margin: 0 auto;
+  /* --- FIXED: Shrunk L/R padding down to 16px to maximize page width --- */
+  padding: 16px 16px 64px;
+  font-family: "Inter", sans-serif;
+  color: #2e2f32;
+  box-sizing: border-box;
+}
+
+/* The core 3-column architecture */
+.pdp-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.9fr 440px;
+  gap: 32px;
+  align-items: start;
+}
+
+.pdp-action-section {
+  grid-column: 3/4;
+  grid-row: 1/3;
+  position: sticky;
+  top: 100px;
+}
+
+.pdp-specs-section {
+  grid-column: 1/3;
+  margin-top: -32px;
+}
+
+.pdp-reviews-section {
+  grid-column: 1/3;
+  margin-top: -32px;
+}
+
+.pdp-faq-section {
+  grid-column: 1/3;
+  margin-top: -32px;
+}
+
+.pdp-similar-section {
+  grid-column: 1/3;
+  margin-top: 0;
+}
+
+/* --- LOADING STATE --- */
+.loading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 50vh;
+  color: #6b7280;
+}
+.loading-state .spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid #e3e4e5;
+  border-top-color: #0071dc;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 16px;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+/* --- MOBILE RESPONSIVENESS --- */
+@media (max-width: 1400px) {
+  .pdp-grid {
+    grid-template-columns: 1.1fr 0.9fr 400px;
+    gap: 24px;
+  }
+}
+@media (max-width: 1200px) {
+  .pdp-grid {
+    grid-template-columns: 1fr 1fr 360px;
+    gap: 24px;
+  }
+}
+@media (max-width: 1024px) {
+  .pdp-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .pdp-action-section {
+    grid-column: 1/3;
+    grid-row: auto;
+    position: static;
+  }
+  .pdp-specs-section,
+  .pdp-reviews-section,
+  .pdp-faq-section,
+  .pdp-similar-section {
+    grid-column: 1/3;
+    margin-top: 0;
+  }
+}
+@media (max-width: 768px) {
+  .pdp-container {
+    padding: 16px 16px 64px;
+  }
+  .pdp-grid {
+    grid-template-columns: 1fr;
+  }
+  .pdp-action-section,
+  .pdp-specs-section,
+  .pdp-reviews-section,
+  .pdp-faq-section,
+  .pdp-similar-section {
+    grid-column: 1;
+  }
+}
+/* --- Floating Toast Styling --- */
+.toast-notification {
+  position: fixed;
+  bottom: 32px;
+  right: 32px;
+  background-color: #0071dc;
+  color: white;
+  padding: 16px 24px;
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  font-size: 15px;
+  font-weight: 500;
+  z-index: 9999;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  pointer-events: none;
+}
+.toast-notification.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+.toast-notification.error {
+  background-color: #d32f2f;
+}/*# sourceMappingURL=product-detail.component.css.map */

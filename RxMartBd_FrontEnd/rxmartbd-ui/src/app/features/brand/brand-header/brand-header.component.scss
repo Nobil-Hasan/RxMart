@@ -1,0 +1,95 @@
+.brand-header-enterprise {
+  position: relative;
+  margin-bottom: 40px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05); /* Very subtle container border shadow */
+  border: 1px solid #f1f5f9;
+
+  .brand-banner {
+    height: 120px;
+    /* A soft, premium gradient banner */
+    background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+  }
+
+  .brand-content-wrapper {
+    display: flex;
+    align-items: flex-end;
+    padding: 0 32px 32px;
+    gap: 24px;
+    /* This pulls the content UP to overlap the banner */
+    margin-top: -40px; 
+  }
+
+  .brand-logo-card {
+    flex-shrink: 0;
+    width: 120px;
+    height: 120px;
+    background: #ffffff;
+    border-radius: 16px;
+    /* Soft, wide, diffused shadow for that floating effect */
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08); 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    border: 1px solid #ffffff;
+    z-index: 2; /* Keeps it above the banner */
+
+    .brand-logo {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+  }
+
+  .brand-title-area {
+    padding-bottom: 12px; /* Aligns the text nicely with the bottom of the logo card */
+
+    .brand-title {
+      margin: 0 0 4px 0;
+      font-size: 2.4rem;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -0.02em; /* Tightens the font slightly for a modern look */
+    }
+
+    .brand-subtitle {
+      margin: 0;
+      font-size: 1rem;
+      color: #64748b;
+      font-weight: 500;
+    }
+  }
+}
+
+/* --- MOBILE RESPONSIVENESS --- */
+@media (max-width: 768px) {
+  .brand-header-enterprise {
+    .brand-banner {
+      height: 100px;
+    }
+
+    .brand-content-wrapper {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 0 20px 24px;
+      margin-top: -50px; /* Pulls up slightly higher on mobile */
+    }
+
+    .brand-logo-card {
+      width: 100px;
+      height: 100px;
+    }
+
+    .brand-title-area {
+      padding-bottom: 0;
+
+      .brand-title {
+        font-size: 1.8rem;
+      }
+    }
+  }
+}

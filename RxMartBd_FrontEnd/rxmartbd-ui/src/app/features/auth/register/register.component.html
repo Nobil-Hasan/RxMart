@@ -1,0 +1,85 @@
+<div class="enterprise-login-wrapper">
+  <div class="login-container">
+    
+    <div class="brand-header">
+      <!-- FIXED: Replaced old h1 with the new boxed premium logo -->
+      <a routerLink="/" style="text-decoration: none; display: inline-block;">
+        <div class="auth-brand">
+          <div class="logo-box">R</div>
+          <div class="logo-box">X</div>
+          <span class="brand-text">Mart</span>
+        </div>
+      </a>
+      <p class="subtitle">Join the ultimate digital marketplace today.</p>
+</div>
+
+    <div class="login-card">
+      <div class="error-box" *ngIf="errorMessage">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="error-icon"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+        {{ errorMessage }}
+      </div>
+
+      <form (ngSubmit)="onSubmit()" #registerForm="ngForm">
+        
+        <div class="input-group">
+          <label for="fullName">Full Name</label>
+          <input type="text" id="fullName" name="fullName" placeholder="Nahid Hasan" [(ngModel)]="registerData.fullName" required>
+        </div>
+
+        <div class="input-group">
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" name="phone" placeholder="01788595728" [(ngModel)]="registerData.phone" required>
+        </div>
+
+        <div class="input-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" name="email" placeholder="name@example.com" [(ngModel)]="registerData.email" required>
+        </div>
+
+        <div class="input-group">
+          <label for="password">Password</label>
+          <div class="input-wrapper">
+            <input [type]="hidePassword ? 'password' : 'text'" id="password" name="password" placeholder="Create a strong password" [(ngModel)]="registerData.password" required>
+            
+            <button type="button" class="toggle-password" (click)="togglePasswordVisibility()">
+              <svg *ngIf="hidePassword" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+              <svg *ngIf="!hidePassword" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" x2="22" y1="2" y2="22"/></svg>
+            </button>
+          </div>
+
+          <ul class="password-requirements" *ngIf="registerData.password">
+            <li [class.valid]="passwordCriteria.minLength">At least 8 characters</li>
+            <li [class.valid]="passwordCriteria.hasUpper">One uppercase letter</li>
+            <li [class.valid]="passwordCriteria.hasNumber">One number</li>
+            <li [class.valid]="passwordCriteria.hasSpecial">One special character</li>
+          </ul>
+        </div>
+
+        <div class="input-group">
+          <label for="confirmPassword">Confirm Password</label>
+          <div class="input-wrapper">
+            <input [type]="hideConfirmPassword ? 'password' : 'text'" id="confirmPassword" name="confirmPassword" placeholder="Repeat your password" [(ngModel)]="confirmPassword" required>
+            
+            <button type="button" class="toggle-password" (click)="toggleConfirmVisibility()">
+              <svg *ngIf="hideConfirmPassword" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+              <svg *ngIf="!hideConfirmPassword" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" x2="22" y1="2" y2="22"/></svg>
+            </button>
+          </div>
+
+          <div class="live-warning" *ngIf="confirmPassword && !passwordsMatch">
+            Passwords do not match.
+          </div>
+        </div>
+
+        <button type="submit" [disabled]="!registerForm.valid || isLoading || !isPasswordValid || !passwordsMatch" class="btn-primary">
+          {{ isLoading ? 'Creating Account...' : 'Create Account' }}
+        </button>
+      </form>
+      
+      <div class="card-footer">
+        <p>Already have an account? <a routerLink="/login">Sign In</a></p>
+      </div>
+    </div>
+    
+  </div>
+</div>

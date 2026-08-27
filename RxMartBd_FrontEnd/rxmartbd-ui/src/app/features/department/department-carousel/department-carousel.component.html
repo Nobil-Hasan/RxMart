@@ -1,0 +1,29 @@
+<section class="department-section">
+  <h2 class="section-title">Shop by Department</h2>
+  
+  <div class="carousel-container">
+    
+    <!-- Left Arrow -->
+    <button class="nav-arrow left-arrow" (click)="scrollLeft()">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+    </button>
+
+    <!-- The Scrollable Track -->
+    <div class="department-track" #track>
+      <!-- Loop through the dynamic backend data -->
+      <a *ngFor="let dept of departments" [routerLink]="['/category', dept.slug]" class="department-item">
+        <div class="image-circle">
+          <!-- Binds perfectly to imagePath from your RxMartDbContext -->
+          <img [src]="dept.imagePath" [alt]="dept.name">
+        </div>
+        <span class="department-name">{{ dept.name }}</span>
+      </a>
+    </div>
+
+    <!-- Right Arrow -->
+    <button class="nav-arrow right-arrow" (click)="scrollRight()">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+    </button>
+
+  </div>
+</section>

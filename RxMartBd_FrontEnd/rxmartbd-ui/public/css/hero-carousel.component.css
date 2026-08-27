@@ -1,0 +1,232 @@
+/* --- HERO CONTAINER --- */
+.hero-container {
+  max-width: 100%;
+  margin: 16px 16px 32px 16px;
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  height: 400px;
+}
+
+/* THE SLIDING TRACK */
+.carousel-track {
+  display: flex;
+  height: 100%;
+  width: 100%;
+  transition: transform 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+  will-change: transform;
+}
+
+.slide {
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #ffffff; /* Default White Text for Dark Backgrounds */
+  box-sizing: border-box;
+  /* FIX: The magic class that triggers when a background is bright! */
+}
+.slide.light-bg {
+  color: #0f172a; /* Flips Title and Subtitle to Dark Slate */
+}
+.slide.light-bg .cta-btn {
+  background: #0f172a; /* Flips button to Dark */
+  color: #ffffff; /* Flips button text to White */
+}
+.slide.light-bg .cta-btn:hover {
+  background: #000000;
+}
+
+/* TEXT CONTENT (LEFT) */
+.slide-content {
+  flex: 0 0 60%;
+  padding: 0 64px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.slide-content .tagline {
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  background: #000;
+  color: #ffffff; /* Explicitly white so it stays visible on both themes */
+  padding: 4px 12px;
+  border-radius: 4px;
+  margin-bottom: 16px;
+  display: inline-block;
+}
+.slide-content .title {
+  font-size: 3rem;
+  font-weight: 800;
+  line-height: 1.1;
+  margin: 0 0 12px 0;
+}
+.slide-content .subtitle {
+  font-size: 1.25rem;
+  font-weight: 500;
+  opacity: 0.9;
+  margin: 0 0 32px 0;
+}
+.slide-content .cta-btn {
+  background: #ffffff;
+  color: #111827;
+  border: none;
+  padding: 12px 32px;
+  border-radius: 999px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s, background 0.2s;
+}
+.slide-content .cta-btn:hover {
+  transform: scale(1.05);
+}
+
+/* IMAGE CONTENT (RIGHT) */
+.slide-image {
+  flex: 0 0 40%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 48px;
+}
+.slide-image img {
+  max-height: 85%;
+  max-width: 100%;
+  -o-object-fit: contain;
+     object-fit: contain;
+  filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.2));
+}
+
+/* FLOATING CONTROLS */
+.controls-overlay {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  display: flex;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 8px;
+  border-radius: 999px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  z-index: 10;
+}
+
+.nav-arrow {
+  background: #f3f4f6;
+  border: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #111827;
+  transition: background 0.2s;
+}
+.nav-arrow:hover {
+  background: #e5e7eb;
+}
+.nav-arrow svg {
+  width: 20px;
+  height: 20px;
+}
+
+.play-pause svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* PAGINATION DOTS */
+.dots-container {
+  position: absolute;
+  bottom: 24px;
+  left: 64px;
+  display: flex;
+  gap: 8px;
+  z-index: 10;
+}
+.dots-container .dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid #ffffff; /* Default White */
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+  transition: all 0.2s;
+}
+.dots-container .dot.active {
+  background: #ffffff;
+  transform: scale(1.3);
+}
+.dots-container {
+  /* FIX: Flips the dots to dark if the slide is bright! */
+}
+.dots-container.light-bg-dots .dot {
+  border-color: #0f172a;
+}
+.dots-container.light-bg-dots .dot.active {
+  background: #0f172a;
+}
+
+/* --- NEW: MOBILE RESPONSIVENESS --- */
+@media (max-width: 768px) {
+  .hero-container {
+    height: auto;
+    min-height: 500px; /* Gives the container more breathing room for the bigger image */
+    margin: 16px 16px; /* Matches standard mobile grid margins */
+  }
+  .slide {
+    flex-direction: column; /* Stacks text on top of the image */
+    justify-content: flex-start;
+    padding-top: 64px; /* Gives space so the floating controls don't cover the text */
+    padding-bottom: 40px; /* Breathing room for the dots at the bottom */
+  }
+  .slide-content {
+    flex: none;
+    width: 100%;
+    padding: 0 24px;
+    align-items: flex-start;
+  }
+  .slide-content .tagline {
+    font-size: 0.85rem;
+    margin-bottom: 12px;
+  }
+  .slide-content .title {
+    font-size: 2rem;
+    margin-bottom: 8px;
+  }
+  .slide-content .subtitle {
+    font-size: 1rem;
+    margin-bottom: 20px;
+  }
+  .slide-image {
+    flex: 1; /* Allows the image wrapper to expand and fill remaining space */
+    width: 100%;
+    padding: 24px 16px 16px 16px; /* Opens up the padding so the image spans wider */
+    justify-content: center;
+    align-items: center;
+  }
+  .slide-image img {
+    max-height: 280px; /* Massively scales up the image! */
+    width: 100%; /* Ensures wide graphics span beautifully */
+    -o-object-fit: contain;
+       object-fit: contain;
+  }
+  .controls-overlay {
+    top: 16px;
+    right: 16px;
+    transform: scale(0.85); /* Slightly shrinks the buttons to save space */
+  }
+  .dots-container {
+    left: 50%;
+    transform: translateX(-50%); /* Perfectly centers the dots on mobile */
+    bottom: 16px;
+  }
+}/*# sourceMappingURL=hero-carousel.component.css.map */

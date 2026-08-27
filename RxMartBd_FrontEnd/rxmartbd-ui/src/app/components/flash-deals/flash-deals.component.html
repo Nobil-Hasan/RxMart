@@ -1,0 +1,52 @@
+<section class="flash-deals-container" *ngIf="activeDeal">
+  <div class="header-row">
+    <div class="title-group">
+      <h2 class="section-title">⚡ {{ activeDeal.title }}</h2>
+      <p class="subtitle">Limited time offers, ending soon!</p>
+    </div>
+
+    <div class="timer-box">
+      <!-- FIXED: Added an ng-container to dynamically show days only if there is 1 or more left -->
+      <ng-container *ngIf="timeLeft.days > 0">
+        <span>{{ timeLeft.days | number:'2.0' }}</span>:
+      </ng-container>
+      <span>{{ timeLeft.hours | number:'2.0' }}</span>:
+      <span>{{ timeLeft.minutes | number:'2.0' }}</span>:
+      <span>{{ timeLeft.seconds | number:'2.0' }}</span>
+    </div>
+  </div>
+
+  <div class="deals-track">
+    <div class="deal-card" 
+         *ngFor="let item of activeDeal.items" 
+         [routerLink]="['/product', item.productId]">
+         
+      <div class="discount-badge">-{{ item.discountPercentage | number:'1.0-0' }}%</div>
+      
+      <img [src]="item.thumbnailPath || 'assets/placeholder.png'" 
+           [alt]="item.productName" 
+           style="width: 100%; height: 180px; object-fit: contain; margin-bottom: 15px;">
+
+      <div class="deal-content">
+        <h3 class="product-name" [title]="item.productName">{{ item.productName }}</h3>
+        
+        <div class="price-row">
+          <span class="special-price">৳{{ item.specialPrice | number:'1.0-0' }}</span>
+          <span class="base-price">৳{{ item.originalPrice | number:'1.0-0' }}</span>
+        </div>
+        
+        <div class="stock-bar-container">
+          <div class="stock-text">Only {{ item.availableQuantity }} left</div>
+          <div class="stock-bar">
+            <div class="stock-fill" [style.width.%]="item.initialQuantity ? (item.availableQuantity / item.initialQuantity) * 100 : 0"></div>
+          </div>
+        </div>
+
+        <button class="add-to-cart-btn" (click)="addToCart($event, item)">
+          Add to Cart
+        </button>
+
+      </div>
+    </div>
+  </div>
+</section>

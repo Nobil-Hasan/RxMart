@@ -1,0 +1,185 @@
+.grid-container {
+  margin: 0 32px 64px 32px;
+
+  .grid-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #111827;
+      margin: 0;
+    }
+
+    .view-all {
+      color: #0071dc;
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 0.95rem;
+      
+      &:hover { text-decoration: underline; }
+    }
+  }
+
+  /* Structural wrapper for floating navigation arrows */
+  .carousel-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+
+    .nav-arrow {
+      position: absolute;
+      z-index: 10;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: #111827;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+      transition: all 0.2s;
+
+      &:hover {
+        background: #f8fafc;
+        transform: scale(1.05);
+      }
+
+      svg { width: 20px; height: 20px; }
+      &.left { left: -20px; }
+      &.right { right: -20px; }
+    }
+  }
+
+  /* The Scrolling Track */
+  .product-track {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    padding-bottom: 16px; /* Room for subtle hover states */
+    width: 100%;
+    
+    /* Hide scrollbar */
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+    &::-webkit-scrollbar { display: none; }
+  }
+
+  /* The Borderless Walmart-Style Card */
+  .product-card {
+    background: transparent;
+    border: none;
+    display: flex;
+    flex-direction: column;
+    flex: 0 0 200px; 
+    
+    .image-container {
+      position: relative;
+      width: 100%;
+      padding-top: 100%; 
+      background: #f8fafc; 
+      border-radius: 12px; 
+      display: block;
+      overflow: hidden;
+
+      img {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.3s ease;
+      }
+
+      &:hover img {
+        transform: scale(1.03); 
+      }
+
+      .placeholder-image {
+        position: absolute;
+        top: 0; left: 0; width: 100%; height: 100%;
+        display: flex; align-items: center; justify-content: center;
+        color: #9ca3af; font-weight: 500;
+      }
+
+      /* FIXED: Removed position: absolute so it plays nicely with the HTML flex wrapper */
+      .stock-badge {
+        background: #ef4444; color: white;
+        font-size: 0.7rem; font-weight: 700;
+        padding: 4px 8px; border-radius: 4px;
+        text-transform: uppercase;
+      }
+    }
+
+    .product-details {
+      padding: 12px 4px; 
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start; 
+
+      /* Floating Pill Button */
+      .add-to-cart-pill {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        background: #0071dc;
+        color: white;
+        border: none;
+        border-radius: 24px; 
+        padding: 6px 14px;
+        font-size: 0.85rem;
+        font-weight: 700;
+        cursor: pointer;
+        margin-bottom: 12px;
+        transition: background 0.2s ease, transform 0.1s ease;
+
+        &:hover {
+          background: #005bb5;
+        }
+        &:active {
+          transform: scale(0.95);
+        }
+      }
+
+      /* Bold Price Layout */
+      .price-row {
+        margin-bottom: 4px;
+
+        .price {
+          font-size: 1.25rem;
+          font-weight: 800;
+          color: #111827;
+        }
+      }
+
+      /* Clean, readable standard title */
+      .product-name {
+        font-size: 0.9rem;
+        font-weight: 400; 
+        color: #4b5563; 
+        text-decoration: none;
+        line-height: 1.4;
+        
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+
+        &:hover {
+          text-decoration: underline;
+          color: #111827;
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,268 @@
+/* --- BASE VARIABLES (Matched to your RxMart theme) --- */
+/* Subtle off-white for the drawer body */
+.cart-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.3); /* Much lighter, cleaner overlay */
+  z-index: 1040; /* Stays above the sticky navbar */
+  backdrop-filter: blur(2px); /* Softer, enterprise-style blur */
+  transition: opacity 0.3s ease;
+}
+
+.cart-drawer {
+  position: fixed;
+  top: 0;
+  right: -450px;
+  width: 420px; /* Slightly wider for a premium layout */
+  height: 100vh;
+  background: #ffffff;
+  color: #2e2f32;
+  z-index: 1050; /* Top level priority */
+  box-shadow: -8px 0 30px rgba(0, 0, 0, 0.08); /* Softer, wider shadow */
+  transition: right 0.4s cubic-bezier(0.16, 1, 0.3, 1); /* Snappy, smooth slide */
+  display: flex;
+  flex-direction: column;
+  font-family: "Inter", sans-serif;
+}
+.cart-drawer.open {
+  right: 0;
+}
+.cart-drawer {
+  /* --- HEADER --- */
+}
+.cart-drawer .drawer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px;
+  border-bottom: 1px solid #e3e4e5;
+  background: #ffffff;
+}
+.cart-drawer .drawer-header h2 {
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #2e2f32;
+  letter-spacing: -0.5px;
+}
+.cart-drawer .drawer-header .close-btn {
+  background: #f9fafb;
+  border: none;
+  color: #2e2f32;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+.cart-drawer .drawer-header .close-btn:hover {
+  background: #e3e4e5;
+}
+.cart-drawer {
+  /* --- BODY --- */
+}
+.cart-drawer .drawer-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px;
+  background: #f9fafb; /* Creates contrast against the white item cards */
+}
+.cart-drawer .drawer-body .empty-cart {
+  text-align: center;
+  margin-top: 80px;
+  color: #6b7280;
+  font-weight: 500;
+}
+.cart-drawer .drawer-body .empty-cart p {
+  margin-bottom: 24px;
+  font-size: 1.05rem;
+}
+.cart-drawer .drawer-body .empty-cart .btn-primary {
+  padding: 12px 28px;
+  background: #0071dc;
+  color: #ffffff;
+  border: none;
+  border-radius: 999px; /* Pill shape matches your navbar */
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.cart-drawer .drawer-body .empty-cart .btn-primary:hover {
+  background: #005bb5;
+}
+.cart-drawer .drawer-body .cart-items {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.cart-drawer .drawer-body .cart-item {
+  display: flex;
+  align-items: flex-start; /* Aligns photo and text to the top */
+  gap: 16px; /* Perfect spacing between photo and details */
+  background: #ffffff;
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid #e3e4e5;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+  transition: border-color 0.2s ease;
+}
+.cart-drawer .drawer-body .cart-item:hover {
+  border-color: #0071dc;
+}
+.cart-drawer .drawer-body .cart-item {
+  /* NEW: Product Photo Styles */
+}
+.cart-drawer .drawer-body .cart-item .item-photo {
+  width: 75px;
+  height: 75px;
+  -o-object-fit: cover;
+     object-fit: cover; /* Prevents the image from stretching */
+  border-radius: 8px;
+  border: 1px solid #e3e4e5;
+  background: #fff;
+  flex-shrink: 0; /* Ensures the image never gets crushed by long text */
+}
+.cart-drawer .drawer-body .cart-item {
+  /* NEW: Flex Wrapper for existing content */
+}
+.cart-drawer .drawer-body .cart-item .item-content-wrapper {
+  display: flex;
+  justify-content: space-between;
+  flex: 1;
+  width: 100%;
+}
+.cart-drawer .drawer-body .cart-item .item-info {
+  flex: 1;
+  padding-right: 12px;
+}
+.cart-drawer .drawer-body .cart-item .item-info h4 {
+  margin: 0 0 8px 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #2e2f32;
+  line-height: 1.3;
+}
+.cart-drawer .drawer-body .cart-item .item-info .qty-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+.cart-drawer .drawer-body .cart-item .item-info .qty-wrapper .qty-controls {
+  display: flex;
+  align-items: center;
+  border: 1px solid #e3e4e5;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #fff;
+}
+.cart-drawer .drawer-body .cart-item .item-info .qty-wrapper .qty-controls .qty-btn {
+  background: transparent;
+  border: none;
+  color: #2e2f32;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 1.2rem;
+  transition: background 0.2s;
+}
+.cart-drawer .drawer-body .cart-item .item-info .qty-wrapper .qty-controls .qty-btn:hover {
+  background: #f9fafb;
+}
+.cart-drawer .drawer-body .cart-item .item-info .qty-wrapper .qty-controls .qty-value {
+  width: 32px;
+  text-align: center;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #2e2f32;
+  border-left: 1px solid #e3e4e5;
+  border-right: 1px solid #e3e4e5;
+  line-height: 28px;
+}
+.cart-drawer .drawer-body .cart-item .item-info .qty-wrapper .unit-price {
+  color: #6b7280;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+.cart-drawer .drawer-body .cart-item .item-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+.cart-drawer .drawer-body .cart-item .item-actions .subtotal {
+  font-weight: 800;
+  color: #2e2f32;
+  font-size: 1.1rem;
+  margin: 0 0 8px 0;
+}
+.cart-drawer .drawer-body .cart-item .item-actions .remove-btn {
+  background: none;
+  border: none;
+  color: #ef4444;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 6px 10px;
+  border-radius: 6px;
+  transition: background 0.2s;
+}
+.cart-drawer .drawer-body .cart-item .item-actions .remove-btn:hover {
+  background: #fef2f2;
+}
+.cart-drawer {
+  /* --- FOOTER --- */
+}
+.cart-drawer .drawer-footer {
+  padding: 24px;
+  background: #ffffff;
+  border-top: 1px solid #e3e4e5;
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.03);
+}
+.cart-drawer .drawer-footer .total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+.cart-drawer .drawer-footer .total-row span:first-child {
+  font-size: 1.1rem;
+  color: #6b7280;
+  font-weight: 600;
+}
+.cart-drawer .drawer-footer .total-row span:last-child {
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: #2e2f32;
+}
+.cart-drawer .drawer-footer .btn-checkout {
+  width: 100%;
+  padding: 16px;
+  background: #ffc220; /* Using your RxMart Yellow for the primary CTA */
+  color: #2e2f32;
+  border: none;
+  border-radius: 999px; /* Pill shape matches the "Join" button */
+  font-size: 1.1rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(255, 194, 32, 0.2);
+  transition: all 0.2s ease;
+}
+.cart-drawer .drawer-footer .btn-checkout:hover {
+  background: rgb(255, 187.0246636771, 6.5);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(255, 194, 32, 0.3);
+}
+.cart-drawer .drawer-footer .btn-checkout:active {
+  transform: translateY(0);
+}/*# sourceMappingURL=cart-drawer.component.css.map */

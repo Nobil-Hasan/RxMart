@@ -1,0 +1,26 @@
+<div class="category-container">
+  <h2 class="section-title">Shop by Department</h2>
+  
+  <div class="carousel-wrapper">
+    <!-- Left Arrow Button -->
+    <button class="scroll-btn left-btn" (click)="scroll(-1)">&#10094;</button>
+
+    <!-- Added #scrollTrack here -->
+    <div class="category-scroll-track" #scrollTrack>
+      <a *ngFor="let cat of topCategories" 
+         [routerLink]="['/category', cat.slug]" 
+         class="category-card">
+        
+        <div class="image-wrapper">
+          <img *ngIf="cat.imagePath" [src]="cat.imagePath" [alt]="cat.name" (error)="handleImageError($event)">
+          <div *ngIf="!cat.imagePath" class="placeholder-circle"></div>
+        </div>
+        
+        <span class="category-name">{{ cat.name }}</span>
+      </a>
+    </div>
+
+    <!-- Right Arrow Button -->
+    <button class="scroll-btn right-btn" (click)="scroll(1)">&#10095;</button>
+  </div>
+</div>

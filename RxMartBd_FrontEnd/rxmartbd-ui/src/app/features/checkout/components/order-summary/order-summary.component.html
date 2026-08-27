@@ -1,0 +1,44 @@
+<div class="checkout-card summary-card">
+  <div class="card-header">
+    <h2>Order Summary</h2>
+  </div>
+
+  <div class="card-body">
+    <!-- Item List: Looping over your real cart signal data -->
+    <div class="items-list">
+      <div class="item-row" *ngFor="let item of cartService.cart()?.cartItems">
+        <div class="item-info">
+          <!-- FIXED: Strictly using item.productName -->
+          <span class="item-name">{{ item.productName }}</span>
+          <span class="item-qty">Qty: {{ item.quantity }}</span>
+        </div>
+        <!-- FIXED: Strictly using item.unitPrice -->
+        <span class="item-price">৳{{ item.unitPrice * item.quantity }}</span>
+      </div>
+    </div>
+
+    <!-- Price Breakdown -->
+    <div class="price-breakdown">
+      <div class="breakdown-row">
+        <span>Subtotal</span>
+        <!-- Directly binding to the cartTotal signal -->
+        <span>৳{{ cartService.cartTotal() }}</span>
+      </div>
+      <div class="breakdown-row">
+        <span>Shipping</span>
+        <span>৳{{ shippingFee }}</span>
+      </div>
+    </div>
+
+    <!-- Final Total -->
+    <div class="total-row">
+      <span>Total</span>
+      <span>৳{{ totalAmount }}</span>
+    </div>
+
+    <!-- Submit Button -->
+    <button class="btn-place-order" (click)="onPlaceOrder()">
+      Place Order
+    </button>
+  </div>
+</div>

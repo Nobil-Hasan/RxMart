@@ -1,0 +1,52 @@
+<div class="similar-products-container">
+  <!-- Changed title to match the cleaner reference image -->
+  <h2 class="section-title">Similar Products</h2>
+
+  @if (isLoading()) {
+    <div class="loading-state">
+      <div class="spinner"></div>
+      <p>Loading similar items...</p>
+    </div>
+  } @else {
+    @if (similarProducts().length === 0) {
+      <div class="empty-state">
+        <p>No similar products found in this category.</p>
+      </div>
+    } @else {
+      <div class="products-grid">
+        @for (item of similarProducts(); track item.id) {
+          <!-- Changed from <a> to <div> so the button click doesn't trigger routing -->
+          <div class="product-card">
+            
+            <!-- NEW: Low Stock Badge (Shows if stock is between 1 and 5) -->
+            @if (item.stockQuantity > 0 && item.stockQuantity <= 5) {
+              <div class="stock-badge">LOW STOCK</div>
+            }
+
+            <!-- NEW: Add to Cart Button -->
+            <button class="add-btn" (click)="addToCart(item)">+ Add</button>
+            
+            <!-- Image Link -->
+            <a [routerLink]="['/product', item.id]" class="image-wrapper">
+              @if (item.thumbnailPath) {
+                <img [src]="item.thumbnailPath" [alt]="item.name" class="product-image" />
+              } @else {
+                <div class="image-placeholder">No Image Available</div>
+              }
+            </a>
+
+            <!-- Info Link (Reordered: Price first, then Name) -->
+            <a [routerLink]="['/product', item.id]" class="product-info">
+              <div class="price-row">
+                <span class="currency">৳</span>
+                <span class="price-amount">{{ item.basePrice | number }}</span>
+              </div>
+              <h3 class="product-name" [title]="item.name">{{ item.name }}</h3>
+            </a>
+            
+          </div>
+        }
+      </div>
+    }
+  }
+</div>

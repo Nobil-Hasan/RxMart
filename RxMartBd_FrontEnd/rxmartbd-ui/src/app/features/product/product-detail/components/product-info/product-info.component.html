@@ -1,0 +1,50 @@
+<div class="info-container">
+  <!-- Replaced brandId with brandName and removed the hardcoded "Brand ID:" text -->
+  <div class="brand-link">{{ product.brandName }}</div>
+  
+  <h1 class="title">{{ product.name }}</h1>
+  
+  <div class="rating-row">
+    <span class="stars">★★★★★</span>
+    <span class="rating-val">{{ product.averageRating }}</span>
+    <span class="review-count">({{ product.reviewCount }} reviews)</span>
+  </div>
+
+  <!-- FIXED: Dynamic Price Row to handle Flash Deals -->
+  <div class="price-row" style="display: flex; align-items: baseline; gap: 12px;">
+    
+    <!-- IF product is on sale -->
+    <ng-container *ngIf="product.specialPrice; else standardPriceInfo">
+      <div>
+        <span class="currency" style="color: #0066cc;">৳</span>
+        <span class="price-value" style="color: #0066cc;">{{ product.specialPrice | number:'1.0-0' }}</span>
+      </div>
+      <div style="text-decoration: line-through; color: #94a3b8; font-size: 1.2rem;">
+        ৳{{ product.basePrice | number:'1.0-0' }}
+      </div>
+      <div style="background: #ef4444; color: white; padding: 4px 10px; border-radius: 20px; font-size: 0.9rem; font-weight: 700; box-shadow: 0 4px 6px rgba(239, 68, 68, 0.2);">
+        -{{ product.discountPercentage }}%
+      </div>
+    </ng-container>
+
+    <!-- IF product is normal price -->
+    <ng-template #standardPriceInfo>
+      <span class="currency">৳</span>
+      <span class="price-value">{{ product.basePrice | number:'1.0-0' }}</span>
+    </ng-template>
+
+  </div>
+
+  <div class="features-section" *ngIf="product.keyFeatures && product.keyFeatures.length">
+    <h3>Key item features</h3>
+    <ul>
+      <li *ngFor="let feature of product.keyFeatures">
+        <!-- Walmart Style: Bold the title if a colon is present -->
+        <ng-container *ngIf="feature.includes(':'); else plainText">
+          <strong>{{ feature.split(':')[0] }}:</strong>{{ feature.substring(feature.indexOf(':') + 1) }}
+        </ng-container>
+        <ng-template #plainText>{{ feature }}</ng-template>
+      </li>
+    </ul>
+  </div>
+</div>

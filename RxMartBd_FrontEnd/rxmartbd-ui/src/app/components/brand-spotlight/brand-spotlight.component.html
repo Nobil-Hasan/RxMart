@@ -1,0 +1,39 @@
+<section class="brand-spotlight-container">
+  <div class="section-header">
+    <h2 class="title">Discover Great Brands</h2>
+    <a routerLink="/brands" class="view-all">Shop all</a>
+  </div>
+
+  <div class="carousel-wrapper">
+    
+    <button class="nav-arrow left" (click)="scroll('left')" aria-label="Scroll left">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M15 18l-6-6 6-6"/>
+      </svg>
+    </button>
+
+    <div class="brand-track" #scrollContainer>
+      <a *ngFor="let brand of brands" [routerLink]="['/brand', brand.id]" class="brand-card">
+        
+        <div class="logo-wrapper">
+          <img *ngIf="brand.logoPath" 
+               [src]="brand.logoPath" 
+               [alt]="brand.name" 
+               class="brand-logo"
+               (error)="handleImageError($event, brand.name)">
+               
+          <span *ngIf="!brand.logoPath" class="fallback-text">{{ brand.name }}</span>
+        </div>
+
+        <span class="brand-name">{{ brand.name }}</span>
+      </a>
+    </div>
+
+    <button class="nav-arrow right" (click)="scroll('right')" aria-label="Scroll right">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M9 18l6-6-6-6"/>
+      </svg>
+    </button>
+
+  </div>
+</section>

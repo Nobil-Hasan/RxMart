@@ -1,0 +1,47 @@
+<!-- We wrap the grid in an ngIf to check if products exist -->
+<div class="product-grid" *ngIf="products && products.length > 0; else noResults">
+  <div class="product-card" *ngFor="let product of products">
+    
+    <!-- FIXED: Wrapped the image in a routerLink so it clicks through to the PDP -->
+    <a [routerLink]="['/product', product.slug]" class="image-container" style="display: block; cursor: pointer;">
+      <div class="img-placeholder" *ngIf="!product.thumbnailPath">No Image</div>
+      <img *ngIf="product.thumbnailPath" [src]="product.thumbnailPath" [alt]="product.name">
+    </a>
+
+    <div class="product-info">
+      <!-- NEW: Display the brand name pulled from the .NET Joined Table -->
+      <div class="product-brand" *ngIf="product.brandName" style="font-size: 12px; color: #666; text-transform: uppercase; margin-bottom: 4px;">
+        {{ product.brandName }}
+      </div>
+
+      <!-- FIXED: Wrapped the title in a routerLink -->
+      <a [routerLink]="['/product', product.slug]" style="text-decoration: none; color: inherit;">
+        <h3 class="product-title" style="margin: 0 0 8px 0; font-size: 16px;">{{ product.name }}</h3>
+      </a>
+
+      <!-- NEW: Display the dynamic star ratings calculated in the backend -->
+      <div class="product-rating" *ngIf="product.reviewCount > 0" style="font-size: 13px; margin-bottom: 8px; color: #f59e0b;">
+        ★ {{ product.averageRating | number:'1.1-1' }} <span style="color: #999;">({{ product.reviewCount }})</span>
+      </div>
+
+      <!-- FIXED: Formatted Taka to not show decimals for whole numbers (cleaner for BD e-commerce) -->
+      <div class="product-price" style="font-weight: bold; font-size: 18px; color: #0071dc;">
+        ৳{{ product.basePrice | number:'1.0-2' }}
+      </div>
+    </div>
+
+    <button class="add-to-cart-btn" (click)="addToCart(product)">
+      Add To Cart
+    </button>
+    
+  </div>
+</div>
+
+<!-- A clean empty state if the .NET backend (or frontend filters) returns 0 results -->
+<ng-template #noResults>
+  <div class="no-results" style="grid-column: 1 / -1; text-align: center; padding: 60px 20px; color: #666; background: #fff; border-radius: 8px;">
+    <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#ccc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: 16px;"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+    <h3 style="margin-bottom: 8px; color: #333;">No products found</h3>
+    <p>Try adjusting your filters, checking your spelling, or using more general terms.</p>
+  </div>
+</ng-template>

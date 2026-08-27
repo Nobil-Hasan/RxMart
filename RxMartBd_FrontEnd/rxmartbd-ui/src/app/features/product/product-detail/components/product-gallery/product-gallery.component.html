@@ -1,0 +1,22 @@
+<div class="gallery-container">
+  <div class="thumbnails-col" *ngIf="images && images.length">
+    <button *ngFor="let img of images" 
+            [class.active]="img === activeImage()" 
+            (click)="setActiveImage(img)" 
+            class="thumb-btn">
+      <img [src]="img" alt="Thumbnail">
+    </button>
+  </div>
+
+  <div class="main-img-col" 
+       (mousemove)="onMouseMove($event)" 
+       (mouseleave)="onMouseLeave()">
+    <img [src]="activeImage() || 'assets/placeholder-large.jpg'" alt="Main Product Image" #mainImg>
+    
+    <!-- Magnifier Lens -->
+    <div class="magnifier-lens" [ngStyle]="lensStyle" *ngIf="isZooming"></div>
+  </div>
+
+  <!-- Zoomed Preview Panel -->
+  <div class="zoomed-preview" *ngIf="isZooming" [ngStyle]="zoomStyle"></div>
+</div>

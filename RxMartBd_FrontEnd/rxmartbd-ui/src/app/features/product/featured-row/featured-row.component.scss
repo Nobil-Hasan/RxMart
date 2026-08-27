@@ -1,0 +1,299 @@
+.featured-row {
+  margin: 60px 0;
+  /* FIXED: Adjusted padding to 16px to perfectly align with Bento Grid and Flash Deals bounds */
+  padding: 0 16px;
+  box-sizing: border-box;
+
+  .row-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 24px;
+
+    h2 { 
+      font-size: 1.8rem; 
+      font-weight: 800; 
+      color: #1e293b; 
+      letter-spacing: -0.5px; 
+      margin: 0;
+    }
+    
+    .view-more { 
+      color: #0071dc; 
+      font-weight: 600; 
+      text-decoration: none; 
+      &:hover { text-decoration: underline; }
+    }
+  }
+
+  .bento-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+
+    @media (max-width: 992px) {
+      grid-template-columns: 1fr;
+    }
+
+    .bento-card {
+      background: #ffffff;
+      padding: 32px 24px; 
+      /* FIXED: Matched Bento's exactly 16px border-radius */
+      border-radius: 16px;
+      /* FIXED: Removed the 1px solid border to match Bento */
+      border: none;
+      /* FIXED: Added default shadow to match the floating Bento feel */
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+
+      &:hover {
+        /* FIXED: Perfectly matched the Bento Grid hover animation and shadow */
+        transform: translateY(-4px);
+        box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.15);
+      }
+
+      &.hero-card {
+        grid-row: span 2; 
+        flex-direction: column; 
+        align-items: flex-start;
+        justify-content: center;
+
+        .image-wrapper {
+          flex: none;
+          width: 100%; 
+          height: 380px; 
+          margin-right: 0;
+          margin-bottom: 32px; 
+        }
+
+        .content-wrapper {
+          width: 100%;
+          
+          h3 { 
+            font-size: 1.4rem; 
+            -webkit-line-clamp: 3; 
+            line-clamp: 3;
+          }
+          .price-section .current-price { 
+            font-size: 1.8rem; 
+          }
+        }
+      }
+
+      &:not(.hero-card) {
+        .image-wrapper {
+          flex: 0 0 180px;
+          height: 180px; 
+          margin-right: 24px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+      }
+
+      .image-wrapper img {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+      }
+
+      .content-wrapper {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+
+        h3 {
+          font-size: 1.05rem;
+          font-weight: 500;
+          color: #334155;
+          margin: 0 0 12px 0; 
+          line-height: 1.4;
+          display: -webkit-box;
+          -webkit-line-clamp: 2;
+          line-clamp: 2;         
+          -webkit-box-orient: vertical;
+          overflow: hidden;
+        }
+
+        .price-section {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          margin-bottom: 12px; 
+
+          .current-price {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: #0f172a; 
+          }
+
+          .old-price {
+            font-size: 0.95rem;
+            color: #94a3b8;
+            text-decoration: line-through;
+            font-weight: 600;
+          }
+        }
+
+        .save-badge {
+          display: inline-block;
+          background-color: #dcfce7;
+          color: #16a34a;
+          font-size: 0.75rem;
+          font-weight: 700;
+          padding: 4px 10px; 
+          border-radius: 20px; 
+          margin-bottom: 24px; 
+          width: max-content;
+        }
+
+        .action-buttons {
+          display: flex;
+          gap: 12px;
+          justify-content: flex-start;
+
+          button {
+            flex: 0 1 auto; 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            padding: 10px 24px; 
+            border-radius: 6px; 
+            cursor: pointer;
+            transition: all 0.2s;
+          }
+
+          .btn-outline {
+            background-color: transparent;
+            color: #0071dc;
+            border: 1px solid #0071dc;
+
+            &:hover {
+              background-color: #f0f8ff;
+            }
+          }
+
+          .btn-solid {
+            background-color: #0071dc;
+            color: white;
+            border: 1px solid #0071dc;
+
+            &:hover {
+              background-color: #005bb5;
+              border-color: #005bb5;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+/* ========================================= */
+/* --- NEW: TRUE MOBILE BENTO GRID STACK --- */
+/* ========================================= */
+@media (max-width: 768px) {
+  .featured-row {
+    margin: 40px 0;
+    padding: 0 16px; 
+    overflow: visible;
+
+    .row-header {
+      h2 { font-size: 1.5rem; }
+    }
+
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr); /* Split screen into two columns */
+      gap: 12px;
+      
+      .bento-card {
+        flex-direction: column; /* Force all cards to stack images on text */
+        padding: 16px;
+
+        /* HERO CARD: Spans full width on top */
+        &.hero-card {
+          grid-column: span 2;
+          
+          .image-wrapper {
+            height: 240px; 
+            margin-bottom: 20px;
+            width: 100%;
+          }
+
+          .content-wrapper {
+            h3 { font-size: 1.25rem; }
+            .price-section .current-price { font-size: 1.5rem; }
+            
+            .action-buttons {
+              flex-direction: row; 
+              width: 100%;
+              button { flex: 1; padding: 12px 0; }
+            }
+          }
+        }
+
+        /* STANDARD CARDS: Split 50/50 side-by-side at the bottom */
+        &:not(.hero-card) {
+          grid-column: span 1;
+          padding: 12px;
+
+          .image-wrapper {
+            flex: none;
+            width: 100%;
+            height: 120px; /* Scaled down for tight spaces */
+            margin-right: 0;
+            margin-bottom: 12px;
+          }
+
+          .content-wrapper {
+            h3 { 
+              font-size: 0.9rem; /* Smaller text so it fits */
+              margin-bottom: 8px;
+            }
+
+            .price-section {
+              flex-direction: column; /* Stack prices vertically so they don't crash */
+              align-items: flex-start;
+              gap: 4px;
+              margin-bottom: 8px;
+
+              .current-price { font-size: 1.1rem; }
+              .old-price { font-size: 0.85rem; }
+            }
+
+            .save-badge {
+              font-size: 0.7rem;
+              padding: 2px 6px;
+              margin-bottom: 12px;
+            }
+
+            /* Stack buttons vertically because horizontal space is tight */
+            .action-buttons {
+              flex-direction: column;
+              gap: 8px;
+
+              button {
+                width: 100%;
+                padding: 8px 0;
+                font-size: 0.8rem;
+              }
+
+              .cart-icon {
+                width: 14px; 
+                height: 14px;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

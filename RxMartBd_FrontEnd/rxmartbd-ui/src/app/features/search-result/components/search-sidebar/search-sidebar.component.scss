@@ -1,0 +1,164 @@
+$text-dark: #2e2f32;
+$primary-blue: #0071dc;
+$border-color: #e3e4e5;
+
+.sidebar-wrapper {
+  background: #fff;
+  font-family: 'Inter', sans-serif;
+}
+
+.filter-heading {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: $text-dark;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 24px;
+}
+
+.filter-section {
+  margin-bottom: 20px;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  margin-bottom: 12px;
+
+  h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: $text-dark;
+    margin: 0;
+  }
+
+  svg {
+    color: $text-dark;
+    transition: transform 0.3s ease;
+    
+    &.rotated {
+      transform: rotate(-90deg);
+    }
+  }
+}
+
+.section-content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 8px;
+}
+
+.divider {
+  border: none;
+  height: 1px;
+  background-color: $border-color;
+  margin: 24px 0;
+}
+
+/* --- NEW: STYLING FOR MIN/MAX PRICE INPUTS --- */
+.price-input-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+
+  input[type="number"] {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid $border-color;
+    border-radius: 6px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.95rem;
+    color: $text-dark;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+    &:focus {
+      border-color: $primary-blue;
+      box-shadow: 0 0 0 2px rgba(0, 113, 220, 0.1);
+    }
+
+    /* Hide standard browser spin buttons for a cleaner look */
+    &::-webkit-outer-spin-button,
+    &::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+  }
+
+  span {
+    color: #9ca3af;
+    font-weight: 500;
+  }
+}
+
+/* --- ENTERPRISE CUSTOM CHECKBOXES --- */
+.custom-checkbox {
+  display: flex;
+  align-items: center;
+  position: relative;
+  cursor: pointer;
+  font-size: 0.95rem;
+  color: #4b5563;
+  user-select: none;
+
+  input {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+    height: 0;
+    width: 0;
+
+    /* Checked State Modifications */
+    &:checked ~ .checkmark {
+      background-color: $primary-blue;
+      border-color: $primary-blue;
+    }
+
+    &:checked ~ .checkmark:after {
+      display: block;
+    }
+    
+    &:checked ~ .label-text {
+      color: $text-dark;
+      font-weight: 600;
+    }
+  }
+
+  .checkmark {
+    position: relative;
+    height: 18px;
+    width: 18px;
+    background-color: #fff;
+    border: 2px solid #9ca3af;
+    border-radius: 4px;
+    margin-right: 12px;
+    transition: all 0.2s ease;
+
+    /* The Checkmark Icon (Hidden by default) */
+    &:after {
+      content: "";
+      position: absolute;
+      display: none;
+      left: 4px;
+      top: 1px;
+      width: 4px;
+      height: 9px;
+      border: solid white;
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+    }
+  }
+
+  /* Hover effect for the box */
+  &:hover input ~ .checkmark {
+    border-color: $primary-blue;
+  }
+
+  .label-text {
+    transition: color 0.2s ease;
+  }
+}

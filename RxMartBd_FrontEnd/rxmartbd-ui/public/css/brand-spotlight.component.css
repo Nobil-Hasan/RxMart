@@ -1,0 +1,128 @@
+.brand-spotlight-container {
+  max-width: 100%;
+  margin: 48px auto;
+  padding: 0 16px;
+  box-sizing: border-box;
+}
+.brand-spotlight-container .section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+.brand-spotlight-container .section-header .title {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0;
+}
+.brand-spotlight-container .section-header .view-all {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #0071dc;
+  text-decoration: none;
+}
+.brand-spotlight-container .section-header .view-all:hover {
+  text-decoration: underline;
+}
+.brand-spotlight-container .carousel-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+.brand-spotlight-container .nav-arrow {
+  position: absolute;
+  z-index: 10;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #111827;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+.brand-spotlight-container .nav-arrow:hover {
+  background: #f8fafc;
+  transform: scale(1.05);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+.brand-spotlight-container .nav-arrow svg {
+  width: 20px;
+  height: 20px;
+}
+.brand-spotlight-container .nav-arrow.left {
+  left: -12px;
+}
+.brand-spotlight-container .nav-arrow.right {
+  right: -12px;
+}
+.brand-spotlight-container .brand-track {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  padding-bottom: 16px;
+  scroll-behavior: smooth;
+  width: 100%;
+  /* Native scrollbar configuration remains strictly disabled */
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.brand-spotlight-container .brand-track::-webkit-scrollbar {
+  display: none;
+}
+.brand-spotlight-container .brand-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  flex: 0 0 140px;
+}
+.brand-spotlight-container .brand-card:hover .logo-wrapper {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 20px -8px rgba(0, 0, 0, 0.15);
+  border-color: #0071dc;
+}
+.brand-spotlight-container .brand-card:hover .brand-name {
+  color: #0071dc;
+}
+.brand-spotlight-container .brand-card .logo-wrapper {
+  width: 140px;
+  height: 140px;
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  padding: 24px;
+  box-sizing: border-box;
+}
+.brand-spotlight-container .brand-card .logo-wrapper .brand-logo {
+  max-width: 100%;
+  max-height: 100%;
+  -o-object-fit: contain;
+     object-fit: contain;
+  mix-blend-mode: multiply;
+}
+.brand-spotlight-container .brand-card .logo-wrapper .fallback-text {
+  font-weight: 700;
+  color: #64748b;
+  font-size: 1.1rem;
+  text-align: center;
+}
+.brand-spotlight-container .brand-card .brand-name {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #334155;
+  text-align: center;
+  margin: 0;
+  transition: color 0.2s ease;
+}/*# sourceMappingURL=brand-spotlight.component.css.map */

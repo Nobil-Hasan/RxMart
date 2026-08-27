@@ -1,0 +1,239 @@
+.featured-row {
+  margin: 60px 0;
+  padding: 0 40px;
+}
+.featured-row .row-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 24px;
+}
+.featured-row .row-header h2 {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: #1e293b;
+  letter-spacing: -0.5px;
+  margin: 0;
+}
+.featured-row .row-header .view-more {
+  color: #0071dc;
+  font-weight: 600;
+  text-decoration: none;
+}
+.featured-row .row-header .view-more:hover {
+  text-decoration: underline;
+}
+.featured-row {
+  /* Changed from .product-track to match the new HTML */
+}
+.featured-row .bento-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+@media (max-width: 992px) {
+  .featured-row .bento-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.featured-row .bento-grid {
+  /* Changed from .product-card-horizontal to match the new HTML */
+}
+.featured-row .bento-grid .bento-card {
+  background: #ffffff;
+  padding: 32px 24px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+.featured-row .bento-grid .bento-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 20px -8px rgba(0, 0, 0, 0.1);
+  border-color: #cbd5e1;
+}
+.featured-row .bento-grid .bento-card {
+  /* ---------------------------------------------------
+     THE MAGIC: Make the first card a massive Hero Block!
+     --------------------------------------------------- */
+}
+.featured-row .bento-grid .bento-card.hero-card {
+  grid-row: span 2; /* Forces it to stretch down exactly two rows */
+  flex-direction: column; /* Stacks the image on top of the text */
+  align-items: flex-start;
+  justify-content: center;
+}
+.featured-row .bento-grid .bento-card.hero-card .image-wrapper {
+  flex: none;
+  width: 100%; /* Spans full card width */
+  height: 380px; /* Massive showcase height */
+  margin-right: 0;
+  margin-bottom: 32px; /* Breathing room before text */
+}
+.featured-row .bento-grid .bento-card.hero-card .content-wrapper {
+  width: 100%;
+}
+.featured-row .bento-grid .bento-card.hero-card .content-wrapper h3 {
+  font-size: 1.4rem; /* Larger title for the hero */
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+}
+.featured-row .bento-grid .bento-card.hero-card .content-wrapper .price-section .current-price {
+  font-size: 1.8rem; /* Massive price tag */
+}
+.featured-row .bento-grid .bento-card {
+  /* ---------------------------------------------------
+     STANDARD CARDS (The two stacked on the right)
+     --------------------------------------------------- */
+}
+.featured-row .bento-grid .bento-card:not(.hero-card) .image-wrapper {
+  flex: 0 0 180px;
+  height: 180px;
+  margin-right: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.featured-row .bento-grid .bento-card {
+  /* Shared image styles */
+}
+.featured-row .bento-grid .bento-card .image-wrapper img {
+  max-width: 100%;
+  max-height: 100%;
+  -o-object-fit: contain;
+     object-fit: contain;
+}
+.featured-row .bento-grid .bento-card .content-wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.featured-row .bento-grid .bento-card .content-wrapper h3 {
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: #334155;
+  margin: 0 0 12px 0;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.featured-row .bento-grid .bento-card .content-wrapper .price-section {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.featured-row .bento-grid .bento-card .content-wrapper .price-section .current-price {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+.featured-row .bento-grid .bento-card .content-wrapper .price-section .old-price {
+  font-size: 0.95rem;
+  color: #94a3b8;
+  text-decoration: line-through;
+  font-weight: 600;
+}
+.featured-row .bento-grid .bento-card .content-wrapper .save-badge {
+  display: inline-block;
+  background-color: #dcfce7;
+  color: #16a34a;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 20px;
+  margin-bottom: 24px;
+  width: -moz-max-content;
+  width: max-content;
+}
+.featured-row .bento-grid .bento-card .content-wrapper .action-buttons {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-start;
+}
+.featured-row .bento-grid .bento-card .content-wrapper .action-buttons button {
+  flex: 0 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 10px 24px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.featured-row .bento-grid .bento-card .content-wrapper .action-buttons .btn-outline {
+  background-color: transparent;
+  color: #0071dc;
+  border: 1px solid #0071dc;
+}
+.featured-row .bento-grid .bento-card .content-wrapper .action-buttons .btn-outline:hover {
+  background-color: #f0f8ff;
+}
+.featured-row .bento-grid .bento-card .content-wrapper .action-buttons .btn-solid {
+  background-color: #0071dc;
+  color: white;
+  border: 1px solid #0071dc;
+}
+.featured-row .bento-grid .bento-card .content-wrapper .action-buttons .btn-solid:hover {
+  background-color: #005bb5;
+  border-color: #005bb5;
+}
+
+/* ========================================= */
+/* --- NEW: MOBILE RESPONSIVENESS STACK --- */
+/* ========================================= */
+@media (max-width: 768px) {
+  .featured-row {
+    margin: 40px 0;
+    padding: 0 16px; /* Matches your global mobile padding */
+  }
+  .featured-row .row-header h2 {
+    font-size: 1.5rem;
+  }
+  .featured-row .bento-grid {
+    gap: 16px;
+  }
+  .featured-row .bento-grid .bento-card {
+    /* Force ALL cards to stack their images on top of the text */
+    flex-direction: column;
+    padding: 24px 16px;
+  }
+  .featured-row .bento-grid .bento-card.hero-card {
+    grid-row: auto; /* Drops the 2-row span so it flows naturally */
+  }
+  .featured-row .bento-grid .bento-card.hero-card .image-wrapper {
+    height: 240px; /* Scales down the massive hero image for mobile */
+    margin-bottom: 20px;
+  }
+  .featured-row .bento-grid .bento-card.hero-card .content-wrapper h3 {
+    font-size: 1.25rem;
+  }
+  .featured-row .bento-grid .bento-card:not(.hero-card) .image-wrapper {
+    flex: none;
+    width: 100%;
+    height: 200px; /* Gives the standard images a clear height */
+    margin-right: 0;
+    margin-bottom: 20px;
+  }
+  .featured-row .bento-grid .bento-card .content-wrapper {
+    width: 100%;
+    /* Stacks the buttons vertically on mobile for easy thumb-tapping */
+  }
+  .featured-row .bento-grid .bento-card .content-wrapper .action-buttons {
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+  }
+  .featured-row .bento-grid .bento-card .content-wrapper .action-buttons button {
+    width: 100%; /* Forces buttons to span the full width of the card */
+  }
+}/*# sourceMappingURL=featured-row.component.css.map */

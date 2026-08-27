@@ -1,0 +1,14 @@
+/* CSS Reset: Removes the default browser white space around the edges */
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  /* FIXED: Changed 'hidden' to 'clip'. 
+     This stops horizontal scrolling but allows position: sticky to work perfectly! */
+  overflow-x: clip;
+  background-color: #f3f4f6; /* Optional: gives the whole site a nice light gray backdrop */
+}
+
+* {
+  box-sizing: border-box;
+}/*# sourceMappingURL=styles.css.map */

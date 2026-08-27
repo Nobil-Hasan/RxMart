@@ -1,0 +1,31 @@
+<!-- Only show Navbar if it's NOT auth and NOT checkout -->
+@if (!isAuthRoute && !isCheckoutRoute) {
+  <app-navbar></app-navbar>
+}
+
+<!-- NEW: Minimal, enclosed header just for the checkout page -->
+@if (isCheckoutRoute) {
+  <header class="checkout-minimal-header">
+    <a routerLink="/" class="checkout-brand-link">
+      <div class="auth-brand">
+        <div class="logo-box">R</div>
+        <div class="logo-box">X</div>
+        <span class="brand-text">Mart</span>
+      </div>
+    </a>
+    
+    <!-- NEW: One-liner punchline subtitle -->
+    <span class="checkout-subtitle">Your one-stop digital marketplace.</span>
+  </header>
+}
+
+<main>
+  <router-outlet></router-outlet>
+</main>
+
+<!-- Only show Footer if it's NOT auth and NOT checkout -->
+@if (!isAuthRoute && !isCheckoutRoute) {
+  <app-footer></app-footer>
+}
+
+<app-cart-drawer></app-cart-drawer>

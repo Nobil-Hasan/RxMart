@@ -1,0 +1,44 @@
+<div class="checkout-card">
+  <div class="card-header">
+    <h2>2. Payment Method</h2>
+  </div>
+  
+  <div class="card-body">
+    <form [formGroup]="paymentForm" class="payment-options">
+      
+      <!-- Cash on Delivery -->
+      <label class="payment-option" [class.selected]="selectedMethod === 'cod'">
+        <div class="radio-container">
+          <input type="radio" formControlName="method" value="cod">
+        </div>
+        <div class="option-details">
+          <span class="option-title">Cash on Delivery</span>
+          <span class="option-desc">Pay with cash when your order arrives.</span>
+        </div>
+      </label>
+
+      <!-- bKash -->
+      <label class="payment-option" [class.selected]="selectedMethod === 'bkash'">
+        <div class="radio-container">
+          <input type="radio" formControlName="method" value="bkash">
+        </div>
+        <div class="option-details">
+          <span class="option-title">bKash Mobile Banking</span>
+          <span class="option-desc">Pay seamlessly using your bKash account.</span>
+        </div>
+      </label>
+
+      <!-- Credit/Debit Card -->
+      <label class="payment-option" [class.selected]="selectedMethod === 'card'">
+        <div class="radio-container">
+          <input type="radio" formControlName="method" value="card">
+        </div>
+        <div class="option-details">
+          <span class="option-title">Credit / Debit Card</span>
+          <span class="option-desc">Visa, MasterCard, or Amex.</span>
+        </div>
+      </label>
+
+    </form>
+  </div>
+</div>

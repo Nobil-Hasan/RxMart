@@ -1,0 +1,152 @@
+<div class="reviews-container">
+  <section class="reviews-card">
+    
+    <div class="reviews-grid">
+      
+      <!-- LEFT COLUMN: Rating Summary -->
+      <div class="reviews-summary">
+        <div class="rating-hero">
+          <span class="huge-rating">{{ averageRating | number:'1.1-1' }}</span>
+          <div class="rating-info">
+            <span class="text-label">Average Rating</span>
+            <div class="stars">
+              <span class="star-icon partial" 
+                    *ngFor="let fill of starFills" 
+                    [style.--fill.%]="fill">
+                ★
+              </span>
+              <span class="review-count">({{ totalReviews }} Reviews)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="recommended-hero">
+          <span class="huge-percentage">{{ recommendedPercentage | number:'1.2-2' }}%</span>
+          <span class="text-label">Recommended <span class="review-count">({{ recommendCount }} of {{ totalReviews }})</span></span>
+        </div>
+
+        <div class="rating-bars">
+          <div class="bar-row" *ngFor="let item of ratingBreakdown">
+            <div class="star-label">
+              <span class="star-icon" *ngFor="let s of [1,2,3,4,5]; let i = index" 
+                    [class.filled]="i < item.stars">★</span>
+            </div>
+            <div class="progress-bar-container">
+              <div class="progress-bar-fill" [style.width.%]="item.percentage" style="transition: width 0.6s ease-in-out;"></div>
+            </div>
+            <div class="percentage-label">{{ item.percentage }}%</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN: Submit Review Form -->
+      <div class="reviews-form-section">
+        
+        <h2 class="form-title">Submit Your Review</h2>
+        <p class="form-disclaimer">Your email address will not be published. Required fields are marked *</p>
+
+        <div class="form-group">
+          <label>Write your opinion about the product</label>
+          <textarea [(ngModel)]="newReview.text" placeholder="Write Your Review Here..."></textarea>
+        </div>
+
+        <div class="form-group upload-group">
+          <label>Attach Images (Optional, Max 5)</label>
+          <input type="file" multiple accept="image/jpeg, image/png, image/webp" (change)="onFileSelected($event)" #fileInput style="display: none;">
+          <button type="button" class="upload-btn" (click)="fileInput.click()">
+            <i class="icon-camera"></i> Add Photos
+          </button>
+
+          <div class="image-previews-container" *ngIf="imagePreviews.length > 0">
+            <div class="preview-item" *ngFor="let preview of imagePreviews; let i = index">
+              <img [src]="preview" alt="Upload Preview">
+              <button type="button" class="remove-btn" (click)="removeImage(i)">×</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group inline-group">
+          <div class="rating-select">
+            <label>Your Rating:</label>
+            <select [(ngModel)]="newReview.rating">
+              <option [ngValue]="null">Select One</option>
+              <option [value]="5">5 Stars</option>
+              <option [value]="4">4 Stars</option>
+              <option [value]="3">3 Stars</option>
+              <option [value]="2">2 Stars</option>
+              <option [value]="1">1 Star</option>
+            </select>
+          </div>
+          <div *ngIf="formError" style="color: #d32f2f; font-size: 13px; margin-bottom: 12px; width: 100%;">{{ formError }}</div>
+          <button class="submit-btn" (click)="submitReview()">SUBMIT REVIEW</button>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- --- UPDATED: Customer Review Feed with Pagination --- -->
+  <section class="review-feed-section" *ngIf="reviewsList && reviewsList.length > 0">
+    <h3 class="feed-title">Customer Reviews ({{ reviewsList.length }})</h3>
+    <hr class="feed-divider">
+
+    <div class="feed-list">
+      <div class="review-item" *ngFor="let review of displayedReviews">
+        
+        <div class="review-header">
+          <div class="user-details">
+            <span class="user-name">{{ review.userName }}</span>
+            <span class="verified-badge" *ngIf="review.isVerifiedPurchase">
+              ✓ Verified Purchase
+            </span>
+          </div>
+          <span class="review-date">{{ review.createdAt | date:'mediumDate' }}</span>
+        </div>
+
+        <div class="review-rating">
+          <span class="star-icon" *ngFor="let s of [1,2,3,4,5]; let i = index" 
+                [class.filled]="i < review.rating">★</span>
+        </div>
+
+        <p class="review-comment">{{ review.comment }}</p>
+
+        <div class="review-gallery" *ngIf="review.imagePaths && review.imagePaths.length > 0">
+          <!-- --- UPDATED: Added click handler to open the modal --- -->
+          <img *ngFor="let imgPath of review.imagePaths" 
+               [src]="getFullImageUrl(imgPath)" 
+               alt="Customer Photo" 
+               class="gallery-image"
+               (click)="openImageModal(getFullImageUrl(imgPath))">
+        </div>
+
+      </div>
+    </div>
+
+    <!-- --- NEW: Classic Numeric Pagination --- -->
+    <div class="pagination-container" *ngIf="totalPages > 1">
+      <span class="page-number" 
+            *ngFor="let page of pages" 
+            [class.active]="page === currentPage"
+            (click)="goToPage(page)">
+        {{ page }}
+      </span>
+      <span class="next-arrow" 
+            *ngIf="currentPage < totalPages" 
+            (click)="nextPage()">
+        ❯
+      </span>
+    </div>
+
+  </section>
+
+  <!-- --- NEW: Image Lightbox Modal --- -->
+  <div class="image-modal-overlay" *ngIf="isModalOpen" (click)="closeImageModal()">
+    <!-- stopPropagation prevents closing the modal when clicking exactly on the image -->
+    <div class="image-modal-content" (click)="$event.stopPropagation()">
+      <button class="modal-close-btn" (click)="closeImageModal()">×</button>
+      <img [src]="selectedModalImage" alt="Expanded Customer Review">
+    </div>
+  </div>
+
+</div>

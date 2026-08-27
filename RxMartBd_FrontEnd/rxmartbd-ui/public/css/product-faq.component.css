@@ -1,0 +1,207 @@
+.faq-section-container {
+  background-color: #fff;
+  border: 1px solid #e3e4e5;
+  border-radius: 8px;
+  padding: 40px;
+  margin-top: 32px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+}
+
+.faq-header {
+  margin-bottom: 32px;
+  border-bottom: 1px solid #e3e4e5;
+  padding-bottom: 16px;
+}
+.faq-header .section-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: #212121;
+  margin: 0 0 8px 0;
+}
+.faq-header .section-subtitle {
+  color: #666;
+  font-size: 15px;
+  margin: 0;
+}
+
+.faq-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 48px;
+}
+@media (max-width: 992px) {
+  .faq-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+}
+
+/* --- LEFT COLUMN: ACCORDION LIST --- */
+.faq-list .empty-state {
+  color: #666;
+  font-style: italic;
+  background: #f8f9fa;
+  padding: 24px;
+  border-radius: 6px;
+  text-align: center;
+}
+.faq-list .accordion-item {
+  border-bottom: 1px solid #f0f0f0;
+}
+.faq-list .accordion-item:last-child {
+  border-bottom: none;
+}
+.faq-list .accordion-item .accordion-header {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  background: none;
+  border: none;
+  padding: 20px 0;
+  cursor: pointer;
+  text-align: left;
+  transition: color 0.2s ease;
+}
+.faq-list .accordion-item .accordion-header:hover .question-text {
+  color: #0071dc;
+}
+.faq-list .accordion-item .accordion-header .question-text {
+  font-size: 16px;
+  font-weight: 600;
+  color: #212121;
+  display: flex;
+  gap: 12px;
+  line-height: 1.4;
+}
+.faq-list .accordion-item .accordion-header .toggle-icon {
+  font-size: 24px;
+  color: #888;
+  font-weight: 300;
+  margin-left: 16px;
+}
+.faq-list .accordion-item .accordion-body {
+  padding: 0 0 24px 36px;
+  animation: fadeIn 0.3s ease;
+}
+.faq-list .accordion-item .accordion-body .meta {
+  font-size: 13px;
+  color: #888;
+  margin: 0 0 12px 0;
+}
+.faq-list .accordion-item .accordion-body .answer-box {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  background-color: #f8f9fa;
+  padding: 16px;
+  border-radius: 6px;
+  border-left: 3px solid #0071dc;
+}
+.faq-list .accordion-item .accordion-body .answer-box .answer-text {
+  font-size: 15px;
+  color: #333;
+  line-height: 1.6;
+  margin: 0;
+}
+.faq-list .accordion-item .accordion-body .answer-box .pending-text {
+  font-size: 15px;
+  color: #666;
+  margin: 0;
+}
+
+/* --- RIGHT COLUMN: ASK FORM --- */
+.faq-form-container {
+  height: -moz-fit-content;
+  height: fit-content;
+}
+.faq-form-container .faq-form {
+  background-color: #f8f9fa;
+  padding: 32px;
+  border-radius: 8px;
+  border: 1px solid #e3e4e5;
+}
+.faq-form-container .faq-form .form-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #212121;
+  margin: 0 0 20px 0;
+}
+.faq-form-container .faq-form .form-group {
+  margin-bottom: 20px;
+}
+.faq-form-container .faq-form .form-group textarea {
+  width: 100%;
+  padding: 16px;
+  border: 1px solid #c4c4c4;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 14px;
+  resize: vertical;
+  outline: none;
+  transition: border-color 0.2s;
+  box-sizing: border-box;
+}
+.faq-form-container .faq-form .form-group textarea:focus {
+  border-color: #0071dc;
+}
+.faq-form-container .faq-form .form-group textarea:disabled {
+  background-color: #eaeaea;
+  cursor: not-allowed;
+}
+.faq-form-container .faq-form .form-group .error-msg {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #d32f2f;
+  font-size: 13px;
+  margin-top: 8px;
+}
+.faq-form-container .faq-form .form-group .error-msg .error-icon {
+  width: 16px;
+  height: 16px;
+}
+.faq-form-container .faq-form .btn-submit {
+  width: 100%;
+  background-color: #0071dc;
+  color: #fff;
+  border: none;
+  height: 46px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 23px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+.faq-form-container .faq-form .btn-submit:hover:not(:disabled) {
+  background-color: #005bb5;
+}
+.faq-form-container .faq-form .btn-submit:disabled {
+  background-color: #99c7f1;
+  cursor: not-allowed;
+}
+
+/* --- UTILS --- */
+.badge {
+  font-weight: 800;
+  font-size: 16px;
+}
+
+.badge-q {
+  color: #0071dc;
+}
+
+.badge-a {
+  color: #212121;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}/*# sourceMappingURL=product-faq.component.css.map */

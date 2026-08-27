@@ -1,0 +1,69 @@
+.info-container {
+  color: #2e2f32;
+}
+.info-container .brand-link {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #0071dc;
+  text-decoration: underline;
+  cursor: pointer;
+  margin-bottom: 8px;
+}
+.info-container .title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.25;
+  margin: 0 0 12px 0;
+}
+.info-container .rating-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.9rem;
+  margin-bottom: 24px;
+}
+.info-container .rating-row .stars {
+  color: #2e2f32;
+  font-size: 1.1rem;
+  letter-spacing: 2px;
+}
+.info-container .rating-row .rating-val {
+  font-weight: 700;
+}
+.info-container .rating-row .review-count {
+  color: #4b5563;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.info-container .price-row {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 32px;
+}
+.info-container .price-row .currency {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-top: 4px;
+}
+.info-container .price-row .price-value {
+  font-size: 2.5rem;
+  font-weight: 800;
+}
+.info-container .features-section h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+.info-container .features-section ul {
+  padding-left: 20px;
+}
+.info-container .features-section ul li {
+  margin-bottom: 10px;
+  color: #4b5563;
+  line-height: 1.5;
+  font-size: 0.95rem;
+}
+.info-container .features-section ul li strong {
+  color: #2e2f32;
+  font-weight: 700;
+}/*# sourceMappingURL=product-info.component.css.map */

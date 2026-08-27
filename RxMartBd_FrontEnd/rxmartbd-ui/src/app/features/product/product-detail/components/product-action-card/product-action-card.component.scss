@@ -1,0 +1,195 @@
+.action-card {
+  border: 1px solid #e3e4e5;
+  border-radius: 12px;
+  padding: 24px;
+  background: #fff;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+}
+
+/* --- 1. Top Section: Price & Trust Signals --- */
+.card-price {
+  font-size: 2rem;
+  font-weight: 800;
+  margin-bottom: 4px; 
+  color: #2e2f32;
+}
+
+.price-info {
+  font-size: 0.8rem;
+  color: #6b7280;
+  margin-bottom: 16px;
+}
+
+.trust-signals {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 24px;
+  
+  .signal {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #2e2f32;
+  }
+}
+
+/* --- 2. Action Area: Stock, Quantity, Cart --- */
+.stock-status {
+  font-weight: 700;
+  margin-bottom: 16px;
+  color: #ef4444; 
+  &.in-stock { color: #16a34a; } 
+}
+
+.cart-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.quantity-selector {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #e3e4e5;
+  border-radius: 999px;
+  overflow: hidden;
+  width: fit-content;
+
+  button {
+    background: #fff;
+    border: none;
+    width: 40px;
+    height: 40px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    &:hover { background: #f9fafb; }
+  }
+  .qty-val {
+    width: 40px;
+    text-align: center;
+    font-weight: 700;
+  }
+}
+
+.btn-add-to-cart {
+  width: 100%;
+  /* --- FIXED: Increased padding for a thicker, more prominent button --- */
+  padding: 18px;
+  background: #0071dc; 
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+
+  &:hover:not(:disabled) { background: #0056ab; }
+  &:disabled { background: #e5e7eb; color: #9ca3af; cursor: not-allowed; }
+  
+  &.out-of-stock-btn {
+    margin-top: 16px;
+  }
+}
+
+.card-divider {
+  border: none;
+  border-top: 1px solid #e3e4e5;
+  margin: 24px 0;
+}
+
+/* --- 3. Fulfillment Section --- */
+.fulfillment-section {
+  h4 {
+    font-size: 0.95rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: #2e2f32;
+  }
+
+  .fulfillment-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    /* --- FIXED: Increased gap to use the new wider card space beautifully --- */
+    gap: 12px;
+  }
+
+  .fulfill-box {
+    border: 1px solid #e3e4e5;
+    border-radius: 8px;
+    padding: 16px 8px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+
+    &.available {
+      border: 1px solid #16a34a; 
+    }
+
+    .icon { font-size: 24px; color: #0071dc; }
+    .box-title { font-weight: 700; font-size: 0.85rem; color: #2e2f32; }
+    .box-desc { font-size: 0.75rem; color: #16a34a; font-weight: 600; }
+    .unavail { color: #6b7280; font-weight: 400; }
+  }
+}
+
+/* --- 4. Protection Plan Mockup --- */
+.protection-plan {
+  background: #f9fafb;
+  border: 1px solid #e3e4e5;
+  border-radius: 8px;
+  padding: 16px;
+  
+  .plan-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 16px;
+    
+    .icon {
+      font-size: 1.5rem;
+    }
+    
+    .plan-title {
+      display: flex;
+      flex-direction: column;
+      
+      strong {
+        font-size: 0.95rem;
+        color: #2e2f32;
+      }
+      
+      a {
+        font-size: 0.85rem;
+        color: #0071dc;
+        text-decoration: underline;
+        
+        &:hover { text-decoration: none; }
+      }
+    }
+  }
+  
+  .plan-options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-left: 36px; 
+    
+    label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      color: #4b5563;
+      cursor: pointer;
+      
+      input[type="checkbox"] {
+        width: 16px;
+        height: 16px;
+        accent-color: #0071dc;
+      }
+    }
+  }
+}

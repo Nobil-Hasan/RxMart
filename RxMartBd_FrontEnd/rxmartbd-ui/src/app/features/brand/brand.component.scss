@@ -1,0 +1,113 @@
+.brand-page-layout {
+  min-height: 100vh;
+  background-color: #ffffff;
+  padding-bottom: 60px;
+}
+
+.brand-products-section {
+  max-width: 100%;
+  margin: 0 40px;
+
+  /* --- THE TWO-COLUMN LAYOUT --- */
+  .content-layout {
+    display: flex;
+    gap: 32px;
+    align-items: flex-start;
+    position: relative;
+
+    /* Hidden by default on Desktop */
+    .filter-backdrop {
+      display: none; 
+    }
+    .mobile-filter-header {
+      display: none;
+    }
+
+    .sidebar-wrapper {
+      width: 260px;
+      flex-shrink: 0; 
+      position: sticky;
+      top: 20px;
+      background: transparent;
+    }
+
+    .main-content {
+      flex: 1;
+      min-width: 0;
+    }
+  }
+}
+
+/* --- MOBILE STYLES --- */
+@media (max-width: 768px) {
+  .brand-products-section {
+    margin: 0 16px;
+
+    .content-layout {
+      flex-direction: column;
+      gap: 20px;
+
+      /* --- FIXED: Bumped z-index over the navbar (1000) --- */
+      .filter-backdrop {
+        display: block;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 1010; 
+      }
+
+      /* --- FIXED: Bumped z-index over the navbar (1000) --- */
+      .sidebar-wrapper {
+        position: fixed;
+        top: 0;
+        left: -100%; 
+        width: 280px;
+        height: 100vh;
+        background: #ffffff;
+        z-index: 1011; 
+        overflow-y: auto;
+        padding: 20px;
+        box-shadow: 4px 0 15px rgba(0, 0, 0, 0.1);
+        transition: left 0.3s ease-in-out;
+        margin: 0;
+
+        &.open {
+          left: 0;
+        }
+
+        .mobile-filter-header {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          margin-bottom: 24px;
+          padding-bottom: 16px;
+          border-bottom: 1px solid #e2e8f0;
+
+          h3 {
+            margin: 0;
+            font-size: 1.2rem;
+            color: #0f172a;
+          }
+
+          .close-filter-btn {
+            background: none;
+            border: none;
+            color: #64748b;
+            cursor: pointer;
+            padding: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            
+            &:hover {
+              color: #ef4444;
+            }
+          }
+        }
+      }
+    }
+  }
+}

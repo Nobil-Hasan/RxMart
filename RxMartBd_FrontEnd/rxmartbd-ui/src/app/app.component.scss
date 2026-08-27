@@ -1,0 +1,63 @@
+.checkout-minimal-header {
+  padding: 1.5rem;
+  background: #ffffff;
+  border-bottom: 1px solid #eaeaea;
+  display: flex;
+  flex-direction: column; /* --- FIXED: Stacks the logo and subtitle vertically --- */
+  justify-content: center; 
+  align-items: center;
+  gap: 8px; /* --- NEW: Space between the logo and the subtitle --- */
+  
+  /* Applies your exact login font stack */
+  font-family: 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+
+  .checkout-brand-link {
+    text-decoration: none;
+    display: inline-block;
+
+    /* Subtle hover effect */
+    &:hover {
+      opacity: 0.9;
+      transition: opacity 0.2s ease-in-out;
+    }
+  }
+
+  /* --- PREMIUM AUTH LOGO --- */
+  .auth-brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    
+    .logo-box {
+      background-color: #2563eb; 
+      color: #ffffff; 
+      font-size: 1.8rem;
+      font-weight: 900;
+      width: 46px;
+      height: 46px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      border-radius: 4px;
+      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25); 
+    }
+
+    .brand-text {
+      font-size: 2.6rem;
+      font-weight: 900;
+      color: #0f172a; 
+      margin-left: 2px; /* --- FIXED: Reduced from 8px to close the gap between RX and Mart --- */
+      letter-spacing: -0.5px;
+    }
+  }
+
+  /* --- NEW: SUBTITLE STYLING --- */
+  .checkout-subtitle {
+    font-size: 0.9rem;
+    color: #64748b; /* Soft slate gray so it doesn't distract from the logo */
+    font-weight: 500;
+    letter-spacing: 0.5px;
+  }
+}

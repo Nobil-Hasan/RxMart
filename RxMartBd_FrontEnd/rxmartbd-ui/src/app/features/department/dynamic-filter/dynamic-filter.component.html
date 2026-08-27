@@ -1,0 +1,80 @@
+<aside class="filter-sidebar">
+
+  <!-- 1. PRICE RANGE ACCORDION -->
+  <div class="filter-section">
+    <div class="accordion-header" (click)="toggleSection('price')">
+      <h3>PRICE RANGE</h3>
+      <span class="icon">{{ isPriceOpen ? '—' : '+' }}</span>
+    </div>
+    
+    <div class="accordion-body" *ngIf="isPriceOpen">
+      <div class="price-labels">
+        <span class="price-text">৳ {{ minPrice }}</span>
+        <span class="price-text">৳ {{ maxPrice | number:'1.0-0' }}</span>
+      </div>
+      
+      <div class="slider-wrapper">
+        <input type="range" class="rx-slider" [min]="0" [max]="250000" step="500" [(ngModel)]="maxPrice" (change)="onFilterUpdate()">
+      </div>
+    </div>
+  </div>
+
+  <!-- --- 2. NEW: SUBCATEGORIES ACCORDION --- -->
+  <!-- Note: We only show this section if subcategories actually exist for this department -->
+  <div class="filter-section" *ngIf="subcategories.length > 0">
+    <div class="accordion-header" (click)="toggleSection('subcategories')">
+      <h3>SUB-DEPARTMENTS</h3>
+      <span class="icon">{{ isSubcategoriesOpen ? '—' : '+' }}</span>
+    </div>
+    
+    <div class="accordion-body" *ngIf="isSubcategoriesOpen">
+      <label class="custom-checkbox-row" *ngFor="let subcat of subcategories">
+        <div class="checkbox-wrapper">
+          <input type="checkbox" [value]="subcat.id" (change)="onSubCategoryToggle(subcat.id, $event)">
+          <span class="checkmark"></span>
+          <span class="label-text">{{ subcat.name }}</span>
+        </div>
+        <span class="count-pill">{{ subcat.count }}</span>
+      </label>
+    </div>
+  </div>
+
+  <!-- 3. BRANDS ACCORDION -->
+  <div class="filter-section">
+    <div class="accordion-header" (click)="toggleSection('brands')">
+      <h3>BRANDS</h3>
+      <span class="icon">{{ isBrandsOpen ? '—' : '+' }}</span>
+    </div>
+    
+    <div class="accordion-body" *ngIf="isBrandsOpen">
+      <label class="custom-checkbox-row" *ngFor="let brand of brands">
+        <div class="checkbox-wrapper">
+          <input type="checkbox" [value]="brand.id" (change)="onBrandToggle(brand.id, $event)">
+          <span class="checkmark"></span>
+          <span class="label-text">{{ brand.name }}</span>
+        </div>
+        <span class="count-pill">{{ brand.count }}</span>
+      </label>
+    </div>
+  </div>
+
+  <!-- 4. PRODUCT FLAG ACCORDION -->
+  <div class="filter-section">
+    <div class="accordion-header" (click)="toggleSection('flag')">
+      <h3>PRODUCT FLAG</h3>
+      <span class="icon">{{ isFlagOpen ? '—' : '+' }}</span>
+    </div>
+    
+    <div class="accordion-body" *ngIf="isFlagOpen">
+      <label class="custom-checkbox-row">
+        <div class="checkbox-wrapper">
+          <input type="checkbox" [(ngModel)]="bestSellingOnly" (change)="onFilterUpdate()">
+          <span class="checkmark"></span>
+          <span class="label-text">Best Selling</span>
+        </div>
+        <span class="count-pill">{{ bestSellingCount }}</span>
+      </label>
+    </div>
+  </div>
+
+</aside>

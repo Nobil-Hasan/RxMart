@@ -1,0 +1,14 @@
+/* Removed padding from the wrapper so the Hero can stretch edge-to-edge */
+.home-container { 
+  padding: 0; 
+  font-family: 'Inter', sans-serif; 
+}
+
+/* Kept for any legacy welcome banners you might have */
+.hero { 
+  text-align: center; 
+  padding: 40px; 
+  background: #f0f2f5; 
+  border-radius: 8px; 
+  margin: 30px 32px; 
+}

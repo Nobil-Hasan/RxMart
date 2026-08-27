@@ -1,0 +1,38 @@
+<!-- Show a loading state while fetching real data from the backend -->
+<div *ngIf="isLoading" class="loading-state" style="text-align: center; padding: 50px;">
+  <h2>Loading results...</h2>
+</div>
+
+<!-- Only show the page container when loading is finished -->
+<div class="search-page-container" *ngIf="!isLoading">
+  
+  <!-- LEFT SIDEBAR: Filters -->
+  <aside class="search-sidebar-section">
+    <!-- FIXED: Added (filterChanged) so the parent actually catches the filter command! -->
+    <app-search-sidebar 
+      [categories]="dynamicCategories"
+      [brands]="dynamicBrands"
+      [minPrice]="minPrice"
+      [maxPrice]="maxPrice"
+      (filterChanged)="applyFilters($event)">
+    </app-search-sidebar>
+  </aside>
+
+  <!-- RIGHT CONTENT: Toolbar & Grid -->
+  <main class="search-main-section">
+    
+    <!-- FIXED: Added the (sortChanged) event listener so the parent actually catches the sort command! -->
+    <app-search-toolbar 
+      [searchQuery]="searchQuery" 
+      [resultCount]="totalCount"
+      (sortChanged)="onSortChange($event)">
+    </app-search-toolbar>
+    
+    <!-- Pass the REAL array of products down to the grid -->
+    <app-search-grid 
+      [products]="searchResults">
+    </app-search-grid>
+    
+  </main>
+
+</div>

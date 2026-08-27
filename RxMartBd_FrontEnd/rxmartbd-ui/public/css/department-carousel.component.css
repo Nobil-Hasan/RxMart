@@ -1,0 +1,136 @@
+.department-section {
+  max-width: 100%;
+  margin: 24px 40px; /* Reduced top/bottom margin */
+  background: #f8fafc;
+  padding: 20px 0; /* Reduced overall padding */
+  border-radius: 12px;
+}
+.department-section .section-title {
+  font-size: 1.4rem; /* Scaled down the header */
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0 0 16px 32px;
+}
+
+.carousel-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.carousel-container .nav-arrow {
+  position: absolute;
+  z-index: 10;
+  width: 36px; /* Smaller arrows to match the smaller circles */
+  height: 36px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #0f172a;
+  transition: all 0.2s;
+}
+.carousel-container .nav-arrow:hover {
+  background: #f1f5f9;
+  transform: scale(1.05);
+}
+.carousel-container .nav-arrow svg {
+  width: 18px;
+  height: 18px;
+}
+.carousel-container .left-arrow {
+  left: 16px;
+}
+.carousel-container .right-arrow {
+  right: 16px;
+}
+.carousel-container .department-track {
+  display: flex;
+  gap: 20px; /* Tighter gap between items */
+  overflow-x: auto;
+  padding: 8px 48px;
+  scroll-behavior: smooth;
+  /* Enables smooth mobile swiping */
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x mandatory;
+  /* Hides the scrollbar completely */
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.carousel-container .department-track::-webkit-scrollbar {
+  display: none;
+}
+.carousel-container .department-track .department-item {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-decoration: none;
+  width: 90px; /* Thinner item container */
+  scroll-snap-align: start;
+  cursor: pointer;
+}
+.carousel-container .department-track .department-item:hover .image-circle {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+}
+.carousel-container .department-track .department-item .image-circle {
+  width: 80px; /* Shrunk from 130px to 80px */
+  height: 80px;
+  border-radius: 50%;
+  background: #e2e8f0;
+  margin-bottom: 8px; /* Tighter spacing below image */
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.carousel-container .department-track .department-item .image-circle img {
+  width: 100%;
+  height: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
+}
+.carousel-container .department-track .department-item .department-name {
+  font-size: 0.85rem; /* Slightly smaller text */
+  font-weight: 700;
+  color: #334155;
+  text-align: center;
+  line-height: 1.2;
+}
+
+/* ========================================= */
+/* --- MOBILE RESPONSIVENESS STACK --- */
+/* ========================================= */
+@media (max-width: 768px) {
+  .department-section {
+    margin: 16px 0;
+    border-radius: 0;
+    padding: 16px 0;
+  }
+  .department-section .section-title {
+    font-size: 1.2rem;
+    margin-left: 16px;
+    margin-bottom: 12px;
+  }
+  .carousel-container .nav-arrow {
+    display: none;
+  }
+  .carousel-container .department-track {
+    gap: 12px;
+    padding: 4px 16px;
+  }
+  .carousel-container .department-track .department-item {
+    width: 75px;
+  }
+  .carousel-container .department-track .department-item .image-circle {
+    width: 65px; /* Even smaller circles for mobile */
+    height: 65px;
+    margin-bottom: 6px;
+  }
+  .carousel-container .department-track .department-item .department-name {
+    font-size: 0.75rem;
+  }
+}/*# sourceMappingURL=department-carousel.component.css.map */

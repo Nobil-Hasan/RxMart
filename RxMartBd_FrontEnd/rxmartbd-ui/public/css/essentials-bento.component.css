@@ -1,0 +1,147 @@
+.essentials-container {
+  max-width: 100%;
+  margin: 48px auto;
+  padding: 0 16px;
+  box-sizing: border-box;
+}
+.essentials-container .section-header {
+  margin-bottom: 24px;
+}
+.essentials-container .section-header .title {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+.essentials-container .essentials-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  grid-auto-rows: 240px;
+  gap: 16px;
+}
+.essentials-container .essentials-grid .card-grocery, .essentials-container .essentials-grid .card-subscribe, .essentials-container .essentials-grid .card-pharmacy {
+  border-radius: 16px;
+  position: relative;
+  overflow: hidden;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+.essentials-container .essentials-grid .card-grocery:hover, .essentials-container .essentials-grid .card-subscribe:hover, .essentials-container .essentials-grid .card-pharmacy:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.15);
+}
+.essentials-container .essentials-grid .card-grocery .tagline, .essentials-container .essentials-grid .card-subscribe .tagline, .essentials-container .essentials-grid .card-pharmacy .tagline {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+}
+.essentials-container .essentials-grid .card-grocery .title, .essentials-container .essentials-grid .card-subscribe .title, .essentials-container .essentials-grid .card-pharmacy .title {
+  font-size: 1.8rem;
+  font-weight: 800;
+  margin: 0 0 8px 0;
+  line-height: 1.1;
+}
+.essentials-container .essentials-grid .card-grocery .subtitle, .essentials-container .essentials-grid .card-subscribe .subtitle, .essentials-container .essentials-grid .card-pharmacy .subtitle {
+  font-size: 0.95rem;
+  margin-bottom: 16px;
+  max-width: 80%;
+}
+.essentials-container .essentials-grid .card-grocery .cta-btn, .essentials-container .essentials-grid .card-subscribe .cta-btn, .essentials-container .essentials-grid .card-pharmacy .cta-btn {
+  margin-top: auto;
+  font-weight: 700;
+  text-decoration: none;
+  display: inline-block;
+  width: -moz-max-content;
+  width: max-content;
+  padding: 10px 24px;
+  border-radius: 24px;
+  transition: transform 0.2s;
+}
+.essentials-container .essentials-grid .card-grocery .cta-btn:hover, .essentials-container .essentials-grid .card-subscribe .cta-btn:hover, .essentials-container .essentials-grid .card-pharmacy .cta-btn:hover {
+  transform: scale(1.05);
+}
+.essentials-container .essentials-grid .card-grocery {
+  grid-column: 1;
+  grid-row: span 2;
+  background-size: cover;
+  background-position: center;
+  justify-content: flex-end;
+  color: white;
+}
+.essentials-container .essentials-grid .card-grocery .overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0.1) 50%);
+  z-index: 1;
+}
+.essentials-container .essentials-grid .card-grocery .card-content {
+  z-index: 2;
+}
+.essentials-container .essentials-grid .card-grocery .card-content .tagline {
+  color: #cbd5e1;
+}
+.essentials-container .essentials-grid .card-grocery .card-content .cta-btn {
+  background: white;
+  color: black;
+}
+.essentials-container .essentials-grid .card-pharmacy {
+  grid-column: 2;
+  grid-row: span 1;
+  color: #0f172a;
+}
+.essentials-container .essentials-grid .card-pharmacy .cta-btn {
+  background: #0f172a;
+  color: white;
+}
+.essentials-container .essentials-grid .card-pharmacy .floating-img {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 60%;
+  -o-object-fit: contain;
+     object-fit: contain;
+  mix-blend-mode: multiply;
+}
+.essentials-container .essentials-grid .card-subscribe {
+  grid-column: 2;
+  grid-row: span 1;
+  color: #0f172a;
+}
+.essentials-container .essentials-grid .card-subscribe .cta-btn {
+  background: #0f172a;
+  color: white;
+}
+.essentials-container .essentials-grid .card-subscribe .floating-img {
+  position: absolute;
+  right: 24px;
+  bottom: -20px;
+  height: 80%;
+  -o-object-fit: contain;
+     object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+/* --- NEW: MOBILE RESPONSIVENESS --- */
+@media (max-width: 768px) {
+  .essentials-container .essentials-grid {
+    grid-template-columns: 1fr; /* Force single column */
+    grid-auto-rows: auto; /* Cards determine their own height */
+  }
+  .essentials-container .essentials-grid .card-grocery {
+    grid-column: 1;
+    grid-row: 1;
+    min-height: 350px; /* Specific height for the Hero grocery card */
+  }
+  .essentials-container .essentials-grid .card-pharmacy, .essentials-container .essentials-grid .card-subscribe {
+    grid-column: 1;
+    grid-row: auto;
+    min-height: 200px;
+  }
+  .essentials-container .essentials-grid .card-pharmacy .card-content, .essentials-container .essentials-grid .card-subscribe .card-content {
+    max-width: 60%; /* Prevents text from hitting the floating image */
+  }
+}/*# sourceMappingURL=essentials-bento.component.css.map */

@@ -1,0 +1,44 @@
+.search-page-container {
+  display: grid;
+  grid-template-columns: 260px 1fr; /* 260px sidebar, the rest for the grid */
+  gap: 40px;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 40px 32px;
+  font-family: 'Inter', sans-serif;
+  background-color: #fcfcfc;
+  min-height: calc(100vh - 150px);
+}
+
+.search-sidebar-section {
+  /* Keeps the sidebar in place when scrolling down a long list of products */
+  position: sticky;
+  top: 100px; 
+  height: max-content;
+}
+
+.search-main-section {
+  display: flex;
+  flex-direction: column;
+}
+
+/* --- NEW: Cleaned up the loading state styles from the HTML! --- */
+.loading-state {
+  text-align: center;
+  padding: 50px;
+  font-family: 'Inter', sans-serif;
+  color: #333333;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 992px) {
+  .search-page-container {
+    grid-template-columns: 1fr; /* Stack the sidebar above the grid on small screens */
+    padding: 24px 16px;
+  }
+  
+  .search-sidebar-section {
+    position: relative;
+    top: 0;
+  }
+}

@@ -1,0 +1,27 @@
+<div class="checkout-wrapper">
+  <div class="checkout-container">
+    
+    <div class="checkout-header">
+      <h1>Secure Checkout</h1>
+      <p>Please complete your details below to place your order.</p>
+    </div>
+
+    <div class="checkout-grid">
+      <!-- LEFT COLUMN: Forms -->
+      <div class="checkout-forms">
+        <!-- Render Shipping Details -->
+        <app-shipping-details></app-shipping-details>
+        
+        <!-- Render Payment Method -->
+        <app-payment-method></app-payment-method>
+      </div>
+
+      <!-- RIGHT COLUMN: Order Summary -->
+      <div class="checkout-sidebar">
+        <!-- Render Order Summary -->
+        <app-order-summary></app-order-summary>
+      </div>
+    </div>
+
+  </div>
+</div>

@@ -1,0 +1,119 @@
+<div class="department-page-layout">
+  
+  <!-- The Carousel -->
+  <app-department-carousel></app-department-carousel>
+
+  <!-- The dynamic product section -->
+  <section class="department-products-section" *ngIf="currentSlug">
+    <div class="header">
+      <h2>Showing Products for: <span class="highlight">{{ currentSlug | titlecase }}</span></h2>
+    </div>
+    
+    <!-- Flexbox container for Sidebar + Grid -->
+    <div class="content-layout">
+      
+      <!-- Overlay Backdrop for Mobile -->
+      <div class="filter-backdrop" 
+           *ngIf="isMobileFilterOpen" 
+           (click)="closeMobileFilter()">
+      </div>
+
+      <!-- LEFT SIDEBAR -->
+      <aside class="sidebar-wrapper" [class.open]="isMobileFilterOpen">
+        
+        <!-- Close Button specifically for the mobile drawer -->
+        <div class="mobile-filter-header">
+          <h3>Filters</h3>
+          <button class="close-filter-btn" (click)="closeMobileFilter()">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          </button>
+        </div>
+
+        <!-- --- UPDATED: Passed in the subcategories binding! --- -->
+        <app-dynamic-filter 
+          [brands]="availableBrands" 
+          [subcategories]="availableSubcategories"
+          [bestSellingCount]="bestSellingCount"
+          (filterChange)="applyFilters($event)">
+        </app-dynamic-filter>
+      </aside>
+
+      <!-- RIGHT MAIN GRID -->
+      <div class="main-content">
+
+        <!-- The Sort By Toolbar -->
+        <div class="sort-toolbar" *ngIf="departmentProducts.length > 0">
+          
+          <!-- Mobile Filter Toggle Button -->
+          <button class="mobile-filter-trigger" (click)="openMobileFilter()">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"></line><line x1="4" y1="10" x2="4" y2="3"></line><line x1="12" y1="21" x2="12" y2="12"></line><line x1="12" y1="8" x2="12" y2="3"></line><line x1="20" y1="21" x2="20" y2="16"></line><line x1="20" y1="12" x2="20" y2="3"></line><line x1="1" y1="14" x2="7" y2="14"></line><line x1="9" y1="8" x2="15" y2="8"></line><line x1="17" y1="16" x2="23" y2="16"></line></svg>
+            FILTERS
+          </button>
+
+          <div class="sort-control">
+            <label for="sort-select" class="desktop-only-label">Sort By :</label>
+            <select id="sort-select" (change)="onSortChange($event)">
+              <option value="default">Default Sorting</option>
+              <option value="priceAsc">Price: Low to High</option>
+              <option value="priceDesc">Price: High to Low</option>
+            </select>
+          </div>
+        </div>
+        
+        <!-- IF NO PRODUCTS FOUND -->
+        <div *ngIf="filteredProducts.length === 0" class="empty-state">
+          <p>No products match your filters in this department right now. Try adjusting them!</p>
+        </div>
+
+        <!-- THE PRODUCT GRID -->
+        <div class="department-grid" *ngIf="filteredProducts.length > 0">
+          
+          <div *ngFor="let product of filteredProducts" class="product-card">
+            
+            <a [routerLink]="['/product', product.id]" class="image-container">
+              <img *ngIf="product.thumbnailPath" [src]="product.thumbnailPath" [alt]="product.name" (error)="handleImageError($event)">
+              <div *ngIf="!product.thumbnailPath" class="placeholder-image">No Image</div>
+              <span class="stock-badge" *ngIf="product.stockQuantity < 15">Low Stock</span>
+            </a>
+
+            <div class="product-details">
+              
+              <button class="add-to-cart-pill" (click)="addToCart(product.id, $event)">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                Add
+              </button>
+
+              <div class="price-row">
+                <span class="price">৳{{ product.basePrice | number:'1.0-0' }}</span>
+              </div>
+
+              <!-- The Star Rating UI -->
+              <div class="rating-row" *ngIf="product.reviewCount > 0">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#ffc220" width="14" height="14">
+                  <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                </svg>
+                <span class="rating-value">{{ product.averageRating | number:'1.1-1' }}</span>
+                <span class="review-count">({{ product.reviewCount }})</span>
+              </div>
+
+              <a [routerLink]="['/product', product.id]" class="product-name">
+                {{ product.name }}
+              </a>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+      
+    </div>
+  </section>
+
+  <!-- Fallback -->
+  <section class="department-products-section" *ngIf="!currentSlug">
+    <div class="header">
+      <h2>Select a department above to see products!</h2>
+    </div>
+  </section>
+
+</div>

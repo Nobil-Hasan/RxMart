@@ -1,0 +1,49 @@
+<div class="hero-container">
+  
+  <div class="carousel-track" [style.transform]="'translateX(-' + (currentIndex * 100) + '%)'">
+    
+    <div class="slide" *ngFor="let slide of slides" 
+         [style.background-color]="slide.bgColor"
+         [class.light-bg]="isLightBg(slide.bgColor)">
+      
+      <div class="slide-content">
+        <span class="tagline">{{ slide.tagline }}</span>
+        <h2 class="title">{{ slide.title }}</h2>
+        <p class="subtitle">{{ slide.subtitle }}</p>
+        <button [routerLink]="slide.link" class="cta-btn">{{ slide.ctaText }}</button>
+      </div>
+
+      <div class="slide-image">
+        <img [src]="slide.imageUrl" [alt]="slide.title">
+      </div>
+
+    </div>
+  </div>
+
+  <div class="controls-overlay">
+    
+    <button class="nav-arrow" (click)="prevSlide(); stopAutoPlay()">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+    </button>
+    
+    <button class="nav-arrow play-pause" (click)="togglePlayPause()">
+      <svg *ngIf="isAutoPlaying" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg>
+      <svg *ngIf="!isAutoPlaying" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+    </button>
+
+    <button class="nav-arrow" (click)="nextSlide(); stopAutoPlay()">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+    </button>
+
+  </div>
+
+  <div class="dots-container" [class.light-bg-dots]="isLightBg(slides[currentIndex]?.bgColor)">
+    <button 
+      *ngFor="let slide of slides; let i = index" 
+      class="dot" 
+      [class.active]="i === currentIndex"
+      (click)="goToSlide(i)">
+    </button>
+  </div>
+
+</div>

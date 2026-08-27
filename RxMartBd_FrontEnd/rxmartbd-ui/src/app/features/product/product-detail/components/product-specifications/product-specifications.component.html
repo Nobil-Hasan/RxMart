@@ -1,0 +1,12 @@
+<div class="specs-container" *ngIf="hasSpecs()">
+  <section class="specs-card">
+    <h2 class="specs-title">Technical Specifications</h2>
+    
+    <div class="specs-grid">
+      <div class="spec-row" *ngFor="let spec of specifications | keyvalue">
+        <div class="spec-name">{{ spec.key }}</div>
+        <div class="spec-value">{{ spec.value }}</div>
+      </div>
+    </div>
+  </section>
+</div>

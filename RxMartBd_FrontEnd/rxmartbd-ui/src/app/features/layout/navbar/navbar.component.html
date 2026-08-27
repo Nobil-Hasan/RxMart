@@ -1,0 +1,239 @@
+<header class="rx-header">
+  
+  <div class="top-tier">
+    <div class="navbar-container">
+      
+      <!-- MOBILE HAMBURGER BUTTON -->
+      <button class="mobile-menu-btn" (click)="toggleMobileMenu()">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      </button>
+
+      <!-- NEW EXACT LOGO STRUCTURE -->
+      <div class="nav-brand" routerLink="/">
+        <div class="logo-box">R</div>
+        <div class="logo-box">X</div>
+        <span class="brand-text">Mart</span>
+      </div>
+
+      <!-- SEARCH CONTAINER -->
+      <div class="search-container" style="position: relative;">
+        <input 
+          type="text" 
+          placeholder="Search everything at RxMart online and in store" 
+          [(ngModel)]="searchQuery"
+          (input)="onSearchInput($event)"
+          (keyup.enter)="onSearchSubmit()">
+        <button class="search-btn" (click)="onSearchSubmit()">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        </button>
+
+        <!-- CLEAN ENTERPRISE DROPDOWN -->
+        <div class="search-dropdown" *ngIf="isSearchDropdownOpen">
+          
+          <!-- DEPARTMENTS SECTION -->
+          <div class="dropdown-section" *ngIf="searchResults.categories.length > 0">
+            <div class="section-header">Departments</div>
+            <ul class="result-list">
+              <li class="result-item" *ngFor="let cat of searchResults.categories" (click)="selectCategory(cat.slug || 'all')">
+                <span class="item-name">{{ cat.name }}</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- BRANDS SECTION -->
+          <div class="dropdown-section" *ngIf="searchResults.brands.length > 0">
+            <div class="section-header">Brands</div>
+            <ul class="result-list">
+              <li class="result-item" *ngFor="let brand of searchResults.brands" (click)="selectBrand(brand.id)">
+                <div class="item-img-wrapper" *ngIf="brand.logoPath">
+                  <img [src]="brand.logoPath" [alt]="brand.name" class="brand-logo">
+                </div>
+                <span class="item-name">{{ brand.name }}</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- PRODUCTS SECTION -->
+          <div class="dropdown-section" *ngIf="searchResults.products.length > 0">
+            <div class="section-header">Products</div>
+            <ul class="result-list">
+              <li class="result-item" *ngFor="let product of searchResults.products" (click)="selectProduct(product.id)">
+                
+                <div class="item-img-wrapper" *ngIf="product.thumbnailPath">
+                  <img [src]="product.thumbnailPath" [alt]="product.name">
+                </div>
+                <div class="item-no-img" *ngIf="!product.thumbnailPath">No Img</div>
+                
+                <div class="item-details">
+                  <span class="item-name">{{ product.name }}</span>
+                  <span class="item-price">৳{{ product.basePrice | number:'1.0-0' }}</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+        </div>
+      </div> 
+
+      <div class="user-actions">
+        <ng-container *ngIf="authService.isLoggedIn(); else anonymousUser">
+          <div class="action-item">
+            <span class="action-label">Account Control</span>
+            <button (click)='onLogout()' class="btn-nav-outline">Sign Out</button>
+          </div>
+        </ng-container>
+        
+        <ng-template #anonymousUser>
+          <div class="action-item" routerLink="/login">
+            <span class="action-label">Sign In</span>
+            <span class="action-value">Account</span>
+          </div>
+          <button routerLink="/register" class="btn-nav-primary">Join</button>
+        </ng-template>
+
+        <div class="action-item cart-action" (click)="cartService.toggleCart()" style="cursor: pointer;">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+          
+          <span class="cart-badge">
+            {{ cartService.totalCartItems() }}
+          </span>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <div class="bottom-tier">
+    <div class="navbar-container relative-container">
+      
+      <!-- Desktop Mega Menu Button -->
+      <button class="departments-btn" (click)="toggleMegaMenu()" [class.active]="isMegaMenuOpen">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        Departments
+      </button>
+
+      <ul class="quick-links">
+        <li><a routerLink="/deals">Deals & More</a></li>
+        <li><a routerLink="/grocery">Grocery</a></li>
+        <li><a routerLink="/electronics">Electronics</a></li>
+        <li><a routerLink="/new">New & Trending</a></li>
+      </ul>
+
+      <!-- DESKTOP MEGA MENU FLYOUT -->
+      <div class="mega-menu" *ngIf="isMegaMenuOpen">
+        
+        <div class="menu-parents">
+          <ul class="parent-list">
+            <li *ngFor="let cat of categories" 
+                (mouseenter)="setActiveCategory(cat)"
+                (click)="toggleMegaMenu(); selectCategory(cat.slug || 'all')"
+                [class.active-parent]="activeCategory?.id === cat.id">
+              <span>{{ cat.name }}</span>
+              <!-- Chevron only shows for the active item -->
+              <svg *ngIf="activeCategory?.id === cat.id" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </li>
+          </ul>
+        </div>
+
+        <div class="menu-children" *ngIf="activeCategory">
+          <h3 class="child-header">{{ activeCategory.name }}</h3>
+          
+          <div class="child-grid">
+            <a *ngFor="let sub of activeCategory.subCategories" 
+               [routerLink]="['/category', sub.slug]" 
+               class="child-link"
+               (click)="toggleMegaMenu()">
+              {{ sub.name }}
+            </a>
+            
+            <span *ngIf="!activeCategory.subCategories || activeCategory.subCategories.length === 0" class="no-subs">
+              Explore all {{ activeCategory.name }}
+            </span>
+          </div>
+        </div>
+
+      </div>
+      
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MOBILE SIDE DRAWER MENU                    -->
+  <!-- ========================================== -->
+  
+  <div class="drawer-overlay" *ngIf="isMobileMenuOpen" (click)="closeMobileMenu()"></div>
+
+  <div class="mobile-drawer" [class.open]="isMobileMenuOpen">
+    
+    <div class="drawer-header">
+      <ng-container *ngIf="!selectedMobileCategory">
+        <div class="drawer-welcome">
+          <span class="brand-icon">Rx</span>
+          <a *ngIf="!authService.isLoggedIn()" routerLink="/login" (click)="closeMobileMenu()" class="sign-in-btn">Sign in or create account</a>
+          <span *ngIf="authService.isLoggedIn()" class="welcome-text">Welcome back!</span>
+        </div>
+      </ng-container>
+
+      <ng-container *ngIf="selectedMobileCategory">
+        <button class="drawer-back-btn" (click)="closeMobileSubmenu()">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          Back to main menu
+        </button>
+      </ng-container>
+    </div>
+
+    <div class="drawer-content">
+      
+      <!-- LEVEL 1: Main Menu -->
+      <ng-container *ngIf="!selectedMobileCategory">
+        
+        <ul class="drawer-list">
+          <li class="section-title">Quick Links</li>
+          <li class="list-item">
+            <a routerLink="/deals" (click)="closeMobileMenu()">Deals & More</a>
+          </li>
+          <li class="list-item">
+            <a routerLink="/grocery" (click)="closeMobileMenu()">Grocery</a>
+          </li>
+          <li class="list-item">
+            <a routerLink="/electronics" (click)="closeMobileMenu()">Electronics</a>
+          </li>
+          <li class="list-item">
+            <a routerLink="/new" (click)="closeMobileMenu()">New & Trending</a>
+          </li>
+        </ul>
+
+        <hr class="drawer-divider">
+
+        <ul class="drawer-list">
+          <li class="section-title">Browse Departments</li>
+          
+          <li *ngFor="let cat of categories" class="list-item" (click)="openMobileSubmenu(cat)">
+            <span>{{ cat.name }}</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </li>
+        </ul>
+      </ng-container>
+
+      <!-- LEVEL 2: Sub-Categories -->
+      <ul class="drawer-list" *ngIf="selectedMobileCategory">
+        <li class="section-title">{{ selectedMobileCategory.name }}</li>
+        
+        <li class="list-item">
+          <a [routerLink]="['/category', selectedMobileCategory.slug || 'all']" (click)="closeMobileMenu()" class="view-all">
+            Shop All {{ selectedMobileCategory.name }}
+          </a>
+        </li>
+
+        <li *ngFor="let sub of selectedMobileCategory.subCategories" class="list-item">
+          <a [routerLink]="['/category', sub.slug]" (click)="closeMobileMenu()">
+            {{ sub.name }}
+          </a>
+        </li>
+      </ul>
+
+    </div>
+  </div>
+
+</header>

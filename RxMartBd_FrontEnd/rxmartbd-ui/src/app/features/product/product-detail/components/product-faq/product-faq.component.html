@@ -1,0 +1,78 @@
+<div class="faq-section-container">
+  <div class="faq-header">
+    <h2 class="section-title">Questions & Answers</h2>
+    <p class="section-subtitle">Have a question about this product? Ask our team!</p>
+  </div>
+
+  <div class="faq-grid">
+    
+    <!-- LEFT SIDE: The Accordion List -->
+    <div class="faq-list">
+      @if (faqs.length === 0) {
+        <div class="empty-state">
+          <p>No questions have been asked yet. Be the first to ask!</p>
+        </div>
+      } @else {
+        <div class="accordion">
+          @for (faq of faqs; track faq.id) {
+            <div class="accordion-item" [class.active]="expandedFaqId() === faq.id">
+              
+              <!-- Question Header (Clickable) -->
+              <button class="accordion-header" (click)="toggleAccordion(faq.id)">
+                <span class="question-text">
+                  <span class="badge badge-q">Q:</span> {{ faq.questionText }}
+                </span>
+                <span class="toggle-icon">{{ expandedFaqId() === faq.id ? '−' : '+' }}</span>
+              </button>
+
+              <!-- Answer Body (Expandable) -->
+              @if (expandedFaqId() === faq.id) {
+                <div class="accordion-body">
+                  <p class="meta">Asked by <strong>{{ faq.userName }}</strong> on {{ faq.createdAt | date:'mediumDate' }}</p>
+                  
+                  <div class="answer-box">
+                    <span class="badge badge-a">A:</span>
+                    @if (faq.answerText) {
+                      <p class="answer-text">{{ faq.answerText }}</p>
+                    } @else {
+                      <p class="pending-text"><em>Our team is reviewing this question and will answer shortly.</em></p>
+                    }
+                  </div>
+                </div>
+              }
+
+            </div>
+          }
+        </div>
+      }
+    </div>
+
+    <!-- RIGHT SIDE: Ask a Question Form -->
+    <div class="faq-form-container">
+      <div class="faq-form">
+        <h3 class="form-title">Ask a Question</h3>
+        
+        <div class="form-group">
+          <textarea 
+            [(ngModel)]="newQuestion" 
+            placeholder="What would you like to know about this product?"
+            rows="4"
+            [disabled]="isSubmitting">
+          </textarea>
+          
+          @if (formError) {
+            <div class="error-msg">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="error-icon"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+              {{ formError }}
+            </div>
+          }
+        </div>
+
+        <button class="btn-submit" (click)="submitQuestion()" [disabled]="isSubmitting || !newQuestion.trim()">
+          {{ isSubmitting ? 'Submitting...' : 'Post Question' }}
+        </button>
+      </div>
+    </div>
+
+  </div>
+</div>

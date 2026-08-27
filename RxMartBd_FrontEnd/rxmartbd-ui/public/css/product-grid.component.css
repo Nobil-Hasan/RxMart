@@ -1,0 +1,194 @@
+.grid-container {
+  margin: 0 32px 64px 32px;
+}
+.grid-container .grid-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+.grid-container .grid-header .section-title {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #111827;
+  margin: 0;
+}
+.grid-container .grid-header .view-all {
+  color: #0071dc;
+  font-weight: 600;
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+.grid-container .grid-header .view-all:hover {
+  text-decoration: underline;
+}
+.grid-container {
+  /* Structural wrapper for floating navigation arrows */
+}
+.grid-container .carousel-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+.grid-container .carousel-wrapper .nav-arrow {
+  position: absolute;
+  z-index: 10;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #111827;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  transition: all 0.2s;
+}
+.grid-container .carousel-wrapper .nav-arrow:hover {
+  background: #f8fafc;
+  transform: scale(1.05);
+}
+.grid-container .carousel-wrapper .nav-arrow svg {
+  width: 20px;
+  height: 20px;
+}
+.grid-container .carousel-wrapper .nav-arrow.left {
+  left: -20px;
+}
+.grid-container .carousel-wrapper .nav-arrow.right {
+  right: -20px;
+}
+.grid-container {
+  /* The Scrolling Track */
+}
+.grid-container .product-track {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  padding-bottom: 16px; /* Room for subtle hover states */
+  width: 100%;
+  /* Hide scrollbar */
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.grid-container .product-track::-webkit-scrollbar {
+  display: none;
+}
+.grid-container {
+  /* The Borderless Walmart-Style Card */
+}
+.grid-container .product-card {
+  background: transparent;
+  border: none; /* Stripped the border */
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 200px; /* Fixed width for horizontal scrolling */
+}
+.grid-container .product-card .image-container {
+  position: relative;
+  width: 100%;
+  padding-top: 100%;
+  background: #f8fafc; /* Very light grey background for images to pop */
+  border-radius: 12px; /* Smooth rounded corners on the image only */
+  display: block;
+  overflow: hidden;
+}
+.grid-container .product-card .image-container img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
+  transition: transform 0.3s ease;
+}
+.grid-container .product-card .image-container:hover img {
+  transform: scale(1.03); /* Slight zoom instead of lifting the whole card */
+}
+.grid-container .product-card .image-container .placeholder-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #9ca3af;
+  font-weight: 500;
+}
+.grid-container .product-card .image-container .stock-badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  background: #ef4444;
+  color: white;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 4px;
+  text-transform: uppercase;
+}
+.grid-container .product-card .product-details {
+  padding: 12px 4px; /* Minimal padding */
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start; /* Aligns everything to the left */
+  /* Floating Pill Button */
+}
+.grid-container .product-card .product-details .add-to-cart-pill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #0071dc;
+  color: white;
+  border: none;
+  border-radius: 24px; /* Perfect pill shape */
+  padding: 6px 14px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  margin-bottom: 12px;
+  transition: background 0.2s ease, transform 0.1s ease;
+}
+.grid-container .product-card .product-details .add-to-cart-pill:hover {
+  background: #005bb5;
+}
+.grid-container .product-card .product-details .add-to-cart-pill:active {
+  transform: scale(0.95);
+}
+.grid-container .product-card .product-details {
+  /* Bold Price Layout */
+}
+.grid-container .product-card .product-details .price-row {
+  margin-bottom: 4px;
+}
+.grid-container .product-card .product-details .price-row .price {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #111827;
+}
+.grid-container .product-card .product-details {
+  /* Clean, readable standard title */
+}
+.grid-container .product-card .product-details .product-name {
+  font-size: 0.9rem;
+  font-weight: 400; /* Removed bold weight to match reference */
+  color: #4b5563; /* Softer text color */
+  text-decoration: none;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.grid-container .product-card .product-details .product-name:hover {
+  text-decoration: underline;
+  color: #111827;
+}/*# sourceMappingURL=product-grid.component.css.map */

@@ -1,0 +1,661 @@
+/* --- BASE VARIABLES --- */
+$primary-blue: #0071dc; 
+$hover-blue: #005bb5;
+$light-blue: #e6f1fc;
+$yellow: #ffc220;
+$text-dark: #2e2f32;
+$text-light: #ffffff;
+$border-color: #e3e4e5;
+
+.rx-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  font-family: 'Inter', sans-serif;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+  width: 100%; 
+  background: $text-light; 
+}
+
+.navbar-container {
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0 32px;
+  display: flex;
+  align-items: center;
+}
+
+.relative-container {
+  position: relative; 
+}
+
+/* --- TOP TIER (BLUE) --- */
+.top-tier {
+  background-color: $primary-blue;
+  color: $text-light;
+  padding: 16px 0;
+
+  .navbar-container {
+    justify-content: space-between;
+    gap: 32px;
+  }
+}
+
+/* HIDDEN BY DEFAULT ON DESKTOP */
+.mobile-menu-btn {
+  display: none;
+}
+.drawer-overlay, .mobile-drawer {
+  display: none;
+}
+
+/* --- PERFECTED LOGO FOR BLUE NAVBAR --- */
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  text-decoration: none;
+
+  .logo-box {
+    background-color: #ffffff; /* Crisp white boxes to pop off the blue */
+    color: $primary-blue; /* Blue letters to seamlessly match the navbar */
+    font-size: 1.6rem;
+    font-weight: 900;
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    border-radius: 2px; /* Optional: tiny rounding for a modern feel */
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15); /* Soft drop shadow so it lifts off the background */
+  }
+
+  .brand-text {
+    font-size: 2.1rem;
+    font-weight: 900;
+    color: $yellow; /* Signature yellow pops perfectly on blue */
+    margin-left: 2px; /* --- FIXED: Reduced from 6px to close the gap --- */
+    letter-spacing: -0.5px;
+  }
+}
+/* MASSIVE SEARCH BAR */
+.search-container {
+  flex: 1;
+  max-width: 850px; 
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border-radius: 999px;
+  padding: 6px 6px 6px 24px;
+
+  input {
+    flex: 1;
+    border: none;
+    outline: none;
+    font-size: 1.05rem;
+    color: $text-dark;
+  }
+
+  .search-btn {
+    background: $primary-blue;
+    border: none;
+    border-radius: 50%;
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: #fff;
+    transition: background 0.2s;
+
+    &:hover {
+      background: $hover-blue;
+    }
+
+    svg {
+      width: 20px;
+      height: 20px;
+    }
+  }
+}
+
+/* --- NEW: ENTERPRISE SEARCH DROPDOWN --- */
+.search-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  z-index: 1000;
+  margin-top: 8px;
+  overflow: hidden;
+  max-height: 450px;
+  overflow-y: auto;
+  border: 1px solid $border-color;
+
+  /* Custom Sleek Scrollbar */
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+  &::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 8px;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 8px;
+    &:hover {
+      background: #a8a8a8;
+    }
+  }
+}
+
+.dropdown-section {
+  &:not(:last-child) {
+    border-bottom: 1px solid $border-color;
+  }
+
+  .section-header {
+    padding: 8px 16px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #6b7280;
+    background: #f9fafb;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .result-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .result-item {
+    display: flex;
+    align-items: center;
+    padding: 12px 16px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+
+    &:not(:last-child) {
+      border-bottom: 1px solid #f3f4f6;
+    }
+
+    &:hover {
+      background-color: #f3f4f6;
+    }
+  }
+
+  /* Item Content Styling */
+  .item-img-wrapper {
+    width: 48px;
+    height: 48px;
+    margin-right: 16px;
+    border-radius: 6px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+    border: 1px solid #f3f4f6;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      
+      &.brand-logo {
+        object-fit: contain;
+        padding: 6px;
+      }
+    }
+  }
+
+  .item-no-img {
+    width: 48px;
+    height: 48px;
+    background: #f3f4f6;
+    border-radius: 6px;
+    margin-right: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.65rem;
+    color: #9ca3af;
+    text-transform: uppercase;
+    font-weight: 600;
+    text-align: center;
+  }
+
+  .item-name {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: $text-dark;
+    margin-bottom: 2px;
+  }
+
+  .item-details {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    .item-price {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: $primary-blue;
+    }
+  }
+}
+
+/* USER ACTIONS */
+.user-actions {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+
+  .action-item {
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+
+    .action-label {
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+    .action-value {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+  }
+}
+
+.cart-action {
+  position: relative;
+  
+  svg {
+    width: 26px;
+    height: 26px;
+  }
+
+  .cart-badge {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background: $yellow;
+    color: $text-dark;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 12px;
+  }
+}
+
+/* BUTTONS */
+.btn-nav-outline {
+  background: transparent;
+  border: 1px solid #fff;
+  color: #fff;
+  padding: 6px 16px;
+  border-radius: 999px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-nav-primary {
+  background: $yellow;
+  color: $text-dark;
+  border: none;
+  padding: 8px 20px;
+  border-radius: 999px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* --- BOTTOM TIER (WHITE) --- */
+.bottom-tier {
+  background-color: #fff;
+  border-bottom: 1px solid $border-color;
+  height: 56px;
+
+  .navbar-container {
+    height: 100%;
+    gap: 24px;
+  }
+}
+
+.departments-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: none;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: $text-dark;
+  cursor: pointer;
+  height: 100%;
+  padding: 0 20px;
+  border-radius: 28px;
+  transition: background 0.2s;
+
+  &:hover, &.active {
+    background: $light-blue;
+  }
+}
+
+.quick-links {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 16px;
+
+  li a {
+    text-decoration: none;
+    color: $text-dark;
+    font-size: 1.05rem;
+    font-weight: 600;
+    padding: 8px 16px;
+    border-radius: 20px;
+    transition: background 0.2s;
+
+    &:hover {
+      background: #f3f4f6;
+    }
+  }
+}
+
+/* --- MEGA MENU FLYOUT (DESKTOP) --- */
+.mega-menu {
+  position: absolute;
+  top: 100%; 
+  left: 32px; 
+  background: #fff;
+  border: 1px solid $border-color;
+  border-radius: 0 0 8px 8px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+  width: 750px;
+  min-height: 450px;
+  display: flex;
+  overflow: hidden;
+  z-index: 2000;
+}
+
+.menu-parents {
+  width: 35%;
+  background: #fff;
+  border-right: 1px solid $border-color;
+  padding: 12px 0;
+
+  .parent-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+
+    li {
+      padding: 12px 24px;
+      cursor: pointer;
+      font-weight: 600;
+      color: $text-dark;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all 0.1s ease-in-out;
+      font-size: 0.95rem;
+
+      &:hover, &.active-parent {
+        color: $primary-blue;
+        background: transparent;
+        
+        svg {
+          color: $primary-blue;
+        }
+      }
+    }
+  }
+}
+
+.menu-children {
+  width: 65%;
+  padding: 32px;
+  background: #fff;
+
+  .child-header {
+    margin: 0 0 24px 0;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: $text-dark;
+  }
+
+  .child-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px 24px;
+
+    .child-link {
+      text-decoration: none;
+      color: #4b5563;
+      font-size: 0.9rem;
+      font-weight: 400;
+      transition: color 0.2s;
+
+      &:hover {
+        text-decoration: underline;
+        color: $text-dark;
+      }
+    }
+
+    .no-subs {
+      color: #6b7280;
+      font-size: 0.9rem;
+      font-style: italic;
+    }
+  }
+}
+
+/* --- NEW: MOBILE RESPONSIVENESS & SIDE DRAWER --- */
+@media (max-width: 768px) {
+  .navbar-container {
+    padding: 0 16px; 
+  }
+
+  /* TOP TIER REDESIGN */
+  .top-tier {
+    padding: 12px 0;
+    
+    .navbar-container {
+      flex-wrap: wrap; 
+      gap: 12px;
+    }
+  }
+
+  /* Show Hamburger Icon */
+  .mobile-menu-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    color: #fff;
+    padding: 4px;
+    cursor: pointer;
+    order: 1; 
+  }
+
+  .nav-brand {
+    font-size: 1.75rem; 
+    order: 2;
+    flex: 1; 
+    text-align: left;
+    margin-left: 8px;
+  }
+
+  .user-actions {
+    order: 3;
+    gap: 12px;
+
+    .action-item:not(.cart-action) {
+      display: none; 
+    }
+    
+    .btn-nav-primary,
+    .btn-nav-outline {
+      display: none; 
+    }
+  }
+
+  .search-container {
+    order: 4; 
+    flex: 1 1 100%; 
+    max-width: 100%;
+    padding: 4px 4px 4px 16px;
+  }
+
+  .bottom-tier {
+    display: none;
+  }
+
+  .drawer-overlay {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1001;
+  }
+
+  .mobile-drawer {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 85vw;
+    max-width: 320px;
+    height: 100vh;
+    background: #fff;
+    z-index: 1002;
+    transform: translateX(-100%);
+    transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    overflow-y: auto;
+    box-shadow: 4px 0 16px rgba(0,0,0,0.1);
+    
+    &.open {
+      transform: translateX(0); 
+    }
+  }
+
+  .drawer-header {
+    padding: 24px 16px;
+    border-bottom: 1px solid $border-color;
+    background: #fff;
+    
+    .drawer-welcome {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      
+      .brand-icon {
+        background: $yellow;
+        color: $text-dark;
+        font-weight: 800;
+        padding: 8px;
+        border-radius: 4px;
+        font-size: 1.2rem;
+      }
+      
+      .sign-in-btn {
+        background: $primary-blue;
+        color: #fff;
+        text-decoration: none;
+        padding: 8px 16px;
+        border-radius: 999px;
+        font-weight: 700;
+        font-size: 0.9rem;
+      }
+      
+      .welcome-text {
+        font-weight: 700;
+        color: $text-dark;
+      }
+    }
+    
+    .drawer-back-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      border: none;
+      font-weight: 700;
+      font-size: 1rem;
+      color: $text-dark;
+      padding: 0;
+      cursor: pointer;
+    }
+  }
+
+  .drawer-content {
+    flex: 1;
+    overflow-y: auto;
+    
+    .drawer-divider {
+      border: none;
+      height: 8px;
+      background: #f3f4f6;
+      margin: 0;
+    }
+    
+    .drawer-list {
+      list-style: none;
+      margin: 0;
+      padding: 16px 0;
+      
+      .section-title {
+        font-size: 1.1rem;
+        font-weight: 800;
+        color: $text-dark;
+        padding: 0 16px 16px 16px;
+      }
+      
+      .list-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 16px;
+        cursor: pointer;
+        border-bottom: 1px solid #f3f4f6;
+        
+        a, span {
+          display: block;
+          width: 100%;
+          color: #4b5563;
+          font-size: 1rem;
+          text-decoration: none;
+          font-weight: 500;
+        }
+        
+        svg {
+          color: #9ca3af;
+        }
+        
+        .view-all {
+          font-weight: 700;
+          color: $text-dark;
+          text-decoration: underline;
+        }
+
+        &:active {
+          background: #f9fafb;
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,46 @@
+<div class="brand-page-layout">
+  
+  <!-- --- UPDATED: Now checks for currentBrandId instead of currentSlug --- -->
+  <section class="brand-products-section" *ngIf="currentBrandId">
+    
+    <!-- CHILD 1: The Header (UPDATED: Now passing the brandLogo down!) -->
+    <app-brand-header 
+      [brandName]="currentBrandName"
+      [brandLogo]="currentBrandLogo">
+    </app-brand-header>
+    
+    <div class="content-layout">
+      
+      <!-- Overlay Backdrop for Mobile -->
+      <div class="filter-backdrop" *ngIf="isMobileFilterOpen" (click)="closeMobileFilter()"></div>
+
+      <!-- LEFT SIDEBAR -->
+      <aside class="sidebar-wrapper" [class.open]="isMobileFilterOpen">
+        <div class="mobile-filter-header">
+          <h3>Filters</h3>
+          <button class="close-filter-btn" (click)="closeMobileFilter()">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          </button>
+        </div>
+
+        <app-dynamic-filter 
+          [brands]="availableBrands" 
+          [subcategories]="availableSubcategories"
+          [bestSellingCount]="bestSellingCount"
+          (filterChange)="applyFilters($event)">
+        </app-dynamic-filter>
+      </aside>
+
+      <!-- CHILD 2: The Main Grid & Toolbar -->
+      <div class="main-content">
+        <app-brand-grid 
+          [products]="filteredProducts" 
+          [currentSort]="currentSort"
+          (onSortChanged)="onSortChange($event)"
+          (onMobileFilterOpened)="openMobileFilter()">
+        </app-brand-grid>
+      </div>
+      
+    </div>
+  </section>
+</div>

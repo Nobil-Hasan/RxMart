@@ -1,0 +1,149 @@
+$text-dark: #2e2f32;
+$primary-blue: #0071dc; /* Added the RxMart brand blue for prices */
+$yellow: #ffc220;
+$hover-yellow: #eab308;
+$border-color: #e3e4e5;
+$star-color: #f59e0b; /* Color for the review stars */
+$text-muted: #666;
+
+.product-grid {
+  display: grid;
+  /* Automatically creates as many 240px columns as will fit */
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 24px;
+  width: 100%;
+}
+
+.product-card {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid #f3f4f6;
+  border-radius: 8px;
+  padding: 16px;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+  height: 100%;
+
+  &:hover {
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    transform: translateY(-2px);
+    border-color: $border-color;
+  }
+}
+
+.image-container {
+  width: 100%;
+  aspect-ratio: 1; /* Keeps the image box perfectly square */
+  background: #f9fafb;
+  border-radius: 4px;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  text-decoration: none; /* Prevents underline since this is now a link */
+
+  .img-placeholder {
+    color: #9ca3af;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform 0.3s ease;
+  }
+  
+  /* Slight zoom effect on the image when hovering over the card */
+  &:hover img {
+    transform: scale(1.05);
+  }
+}
+
+.product-info {
+  flex: 1; /* This pushes the add-to-cart button down so they all align perfectly */
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start; /* Changed to left-aligned for better scanning */
+  text-align: left;
+  margin-bottom: 16px;
+}
+
+.product-brand {
+  font-size: 0.75rem;
+  color: $text-muted;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+
+.product-title {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: $text-dark;
+  margin: 0 0 8px 0;
+  line-height: 1.4;
+  
+  /* Adds a subtle underline when hovering over the title link */
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.product-rating {
+  font-size: 0.85rem;
+  color: $star-color;
+  margin-bottom: 8px;
+  font-weight: 600;
+
+  span {
+    color: #999;
+    font-weight: normal;
+    margin-left: 2px;
+  }
+}
+
+.product-price {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: $primary-blue; /* Makes the price pop out */
+  margin-top: auto; /* Pushes price to the bottom of the info block if titles vary in height */
+}
+
+.add-to-cart-btn {
+  width: 100%;
+  background-color: $yellow;
+  color: $text-dark;
+  border: none;
+  padding: 10px;
+  border-radius: 4px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+
+  &:hover {
+    background-color: $hover-yellow;
+  }
+}
+
+/* Styling for the empty state */
+.no-results {
+  grid-column: 1 / -1; 
+  text-align: center; 
+  padding: 60px 20px; 
+  color: $text-muted; 
+  background: #fff; 
+  border-radius: 8px;
+  border: 1px dashed $border-color;
+  
+  h3 {
+    margin-bottom: 8px; 
+    color: $text-dark;
+    font-size: 1.25rem;
+  }
+}

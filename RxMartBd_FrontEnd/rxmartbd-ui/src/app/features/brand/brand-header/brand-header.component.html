@@ -1,0 +1,19 @@
+<div class="brand-header-enterprise">
+  
+  <!-- The Sleek Background Banner -->
+  <div class="brand-banner"></div>
+  
+  <div class="brand-content-wrapper">
+    <!-- The Elevated Logo Card -->
+    <div class="brand-logo-card" *ngIf="brandLogo">
+      <img [src]="brandLogo" [alt]="brandName + ' Logo'" class="brand-logo">
+    </div>
+
+    <!-- The Refined Typography -->
+    <div class="brand-title-area">
+      <h1 class="brand-title">{{ brandName | titlecase }}</h1>
+      <p class="brand-subtitle">Explore the official collection</p>
+    </div>
+  </div>
+  
+</div>

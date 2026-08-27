@@ -1,0 +1,164 @@
+.filter-sidebar {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02);
+  /* --- ACCORDION SECTIONS (DESKTOP) --- */
+}
+.filter-sidebar .filter-section {
+  border-bottom: 1px solid #e2e8f0;
+  padding: 24px;
+}
+.filter-sidebar .filter-section .accordion-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  margin-bottom: 16px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.2s;
+}
+.filter-sidebar .filter-section .accordion-header h3 {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.filter-sidebar .filter-section .accordion-header .icon {
+  font-size: 1.2rem;
+  color: #475569;
+  font-weight: 400;
+}
+.filter-sidebar .filter-section .accordion-header:hover h3 {
+  color: #0071dc;
+}
+.filter-sidebar .filter-section:last-child {
+  border-bottom: none;
+}
+.filter-sidebar .accordion-body {
+  /* --- PRICE SLIDER STYLES --- */
+}
+.filter-sidebar .accordion-body .price-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  font-size: 0.95rem;
+  color: #334155;
+  font-weight: 600;
+}
+.filter-sidebar .accordion-body .slider-wrapper {
+  padding: 0 4px;
+}
+.filter-sidebar .accordion-body .slider-wrapper .rx-slider {
+  width: 100%;
+  accent-color: #0071dc; /* RxMart Blue */
+  height: 6px;
+  background: #e2e8f0;
+  border-radius: 4px;
+  outline: none;
+  cursor: pointer;
+}
+.filter-sidebar .accordion-body {
+  /* --- CHECKBOX ROW & PILL STYLES --- */
+}
+.filter-sidebar .accordion-body .custom-checkbox-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+  cursor: pointer;
+}
+.filter-sidebar .accordion-body .custom-checkbox-row:last-child {
+  margin-bottom: 0;
+}
+.filter-sidebar .accordion-body .custom-checkbox-row .checkbox-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.filter-sidebar .accordion-body .custom-checkbox-row .checkbox-wrapper input[type=checkbox] {
+  width: 18px;
+  height: 18px;
+  accent-color: #0071dc;
+  cursor: pointer;
+}
+.filter-sidebar .accordion-body .custom-checkbox-row .checkbox-wrapper .label-text {
+  font-size: 0.95rem;
+  color: #475569;
+  transition: color 0.2s;
+}
+.filter-sidebar .accordion-body .custom-checkbox-row:hover .checkbox-wrapper .label-text {
+  color: #0f172a;
+}
+.filter-sidebar .accordion-body .custom-checkbox-row .count-pill {
+  background-color: #eff6ff;
+  color: #0071dc;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 99px;
+  min-width: 24px;
+  text-align: center;
+}
+
+/* --- MOBILE OVERRIDES (MATCHING YOUR PHOTO EXACTLY) --- */
+@media (max-width: 768px) {
+  .filter-sidebar {
+    /* 1. Strip the unified desktop box styling */
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    border-radius: 0;
+    overflow: visible;
+  }
+  .filter-sidebar .filter-section {
+    /* 2. Transform each section into an isolated floating card */
+    background: #ffffff;
+    border-radius: 8px;
+    margin-bottom: 16px;
+    padding: 20px;
+    border: 1px solid #f1f5f9;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  }
+  .filter-sidebar .filter-section:last-child {
+    margin-bottom: 0;
+  }
+  .filter-sidebar .filter-section .accordion-header {
+    margin-bottom: 16px;
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+  .filter-sidebar .filter-section .accordion-header h3 {
+    font-size: 1rem;
+    position: relative;
+    padding-bottom: 8px;
+    /* 3. Add the RxMart Blue short underline from the photo */
+  }
+  .filter-sidebar .filter-section .accordion-header h3::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 40px;
+    height: 2px;
+    background-color: #0071dc;
+  }
+  .filter-sidebar .filter-section .accordion-body {
+    padding-top: 12px;
+    /* 4. Increase touch targets for mobile thumbs */
+  }
+  .filter-sidebar .filter-section .accordion-body .custom-checkbox-row {
+    padding: 6px 0;
+  }
+  .filter-sidebar .filter-section .accordion-body .custom-checkbox-row .checkbox-wrapper input[type=checkbox] {
+    width: 22px;
+    height: 22px;
+  }
+  .filter-sidebar .filter-section .accordion-body .custom-checkbox-row .label-text {
+    font-size: 1.05rem;
+  }
+}/*# sourceMappingURL=dynamic-filter.component.css.map */

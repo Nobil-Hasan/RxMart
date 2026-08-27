@@ -1,0 +1,22 @@
+<section class="bento-container">
+  <div 
+    *ngFor="let promo of promotions" 
+    [ngClass]="'bento-card card-' + promo.sizeType.toLowerCase()"
+    [style.background-color]="promo.bgColor || '#f8fafc'"
+    [style.background-image]="promo.sizeType === 'Large' ? 'url(' + promo.imageUrl + ')' : 'none'">
+    
+    <div class="overlay" *ngIf="promo.sizeType === 'Large'"></div>
+
+    <div class="card-content">
+      <span class="tagline" *ngIf="promo.tagline">{{ promo.tagline }}</span>
+      <h2 class="title">{{ promo.title }}</h2>
+      <p class="subtitle" *ngIf="promo.subtitle && promo.sizeType !== 'Small'">{{ promo.subtitle }}</p>
+      
+      <a [routerLink]="promo.link" class="shop-link">
+        {{ promo.ctaText || 'Shop now' }}
+      </a>
+    </div>
+
+    <img *ngIf="promo.sizeType !== 'Large'" [src]="promo.imageUrl" [alt]="promo.title" class="card-image">
+  </div>
+</section>

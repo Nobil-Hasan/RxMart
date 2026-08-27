@@ -1,0 +1,65 @@
+<div class="grid-container">
+  <div class="grid-header">
+    <h2 class="section-title">Trending Now</h2>
+    <a routerLink="/products" class="view-all">View All</a>
+  </div>
+
+  <div class="carousel-wrapper">
+    
+    <button class="nav-arrow left" (click)="scroll('left')" aria-label="Scroll left">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+    </button>
+
+    <div class="product-track" #scrollContainer>
+      
+      <div *ngFor="let product of products" class="product-card">
+        
+        <a [routerLink]="['/product', product.id]" class="image-container" style="position: relative; display: block;">
+          <img *ngIf="product.thumbnailPath" [src]="product.thumbnailPath" [alt]="product.name" (error)="handleImageError($event)">
+          <div *ngIf="!product.thumbnailPath" class="placeholder-image">No Image</div>
+          
+          <!-- FIXED: Badges wrapper with align-items: flex-start so tags don't stretch -->
+          <div style="position: absolute; top: 8px; left: 8px; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; z-index: 2;">
+            
+            <span class="stock-badge" *ngIf="product.stockQuantity < 15">Low Stock</span>
+            
+            <!-- FIXED: Added the number pipe to round the percentage beautifully (e.g., -17%) -->
+            <span *ngIf="product.specialPrice" style="background: #ef4444; color: white; padding: 4px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: 700; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+              -{{ product.discountPercentage | number:'1.0-0' }}%
+            </span>
+
+          </div>
+        </a>
+
+        <div class="product-details">
+          
+          <button class="add-to-cart-pill" (click)="addToCart(product.id, $event)">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            Add
+          </button>
+
+          <div class="price-row" style="display: flex; align-items: baseline; gap: 8px;">
+            <ng-container *ngIf="product.specialPrice; else standardPrice">
+              <span class="price" style="color: #0066cc;">৳{{ product.specialPrice | number:'1.0-0' }}</span>
+              <span style="text-decoration: line-through; color: #94a3b8; font-size: 0.95em;">৳{{ product.basePrice | number:'1.0-0' }}</span>
+            </ng-container>
+            <ng-template #standardPrice>
+              <span class="price">৳{{ product.basePrice | number:'1.0-0' }}</span>
+            </ng-template>
+          </div>
+
+          <a [routerLink]="['/product', product.id]" class="product-name">
+            {{ product.name }}
+          </a>
+
+        </div>
+      </div>
+
+    </div>
+
+    <button class="nav-arrow right" (click)="scroll('right')" aria-label="Scroll right">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+    </button>
+
+  </div>
+</div>
